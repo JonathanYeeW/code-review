@@ -1,7 +1,7 @@
 # Core Product Flow — Fresh Install to a Seasoned Reviewer
 
 **Created:** 2026-11-06
-**Updated:** 2026-11-24
+**Updated:** 2026-12-09
 **Context:** Starts when the user puts the plugin somewhere their LLM can read it. Ends when the user's corrections have become rare.
 
 ## Summary
@@ -72,7 +72,7 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 
 **Step 6: The user says "review this PR <link>".** A small pull request is a good first one.
 
-**Step 7: Three independent reads, from one brief.** The reviewer writes a brief of what's changing and what it opened, and each read starts from it alone, because separate reads find different things.
+**Step 7: Three independent reads, from one brief.** The reviewer writes a brief of what's changing and what it opened, and each read starts from it alone, on a different side of the change, because separate reads find different things.
 
 **Step 8: One review written from the three.** An orchestrator checks each claim, holds each finding to one test, and writes one review. This step decides how long the review is.
 
@@ -84,7 +84,7 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 
 **Step 10: "Calls are right, post it."** Nothing is posted without the user's word. An amendment says how posting works on this machine. The reviewer never messages another session, so the user tells the author.
 
-**Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push, every reply is checked as a claim, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
+**Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push and follows each fix everywhere it reaches, every reply is checked as a claim, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
 
 **Step 12: The reviewer says it's ready, and the user gives the go or the no-go.** The reviewer names anything an approval would leave out. Nothing merges on the reviewer's word alone.
 

@@ -1,7 +1,7 @@
 # SOP — Review a Pull Request
 
 **Created:** 2026-11-06
-**Updated:** 2026-11-24
+**Updated:** 2026-12-09
 **Purpose:** Review a pull request with three independent reads, walk the user through it until they can put their name on it, post it, and see it through to their final approval. What the user sees is `docs/cpf_reviewing-a-pr.md`.
 
 ---
@@ -26,18 +26,18 @@ No input needed at this step.
 2. Make one copy of the code per read, never using the checkout the user works in. Find the checkout in `local/product/README.md`, then `git -C <checkout> fetch origin`, `git -C <checkout> worktree add --detach ../<repo>-review-<number>-<session>-a origin/HEAD`, then `-b` and `-c`, where `<session>` is unique to this session. In each, `git fetch origin pull/<number>/head`, `git checkout --detach FETCH_HEAD`, install dependencies, and build what the checks depend on.
 3. **What's changing.** `gh pr view <number> --json title,body,baseRefName,headRefName,files,commits`. If it names a ticket and the ticket's decisions are written down, read them.
 4. **What's known.** Open each at its README and follow its routing to the areas the pull request touches: the product's docs, from its row in `local/product/README.md`; `local/coding-standards/long-term/README.md`, which names what every review reads; `local/system/README.md`; and every References row that covers this repository. Read `local/coding-standards/short-term.md` in full.
-5. **Write the brief** for the reads in this session's temporary folder: the pull request, the ticket and where its decisions are written down, and each doc opened with why, and each skipped with why. Phase 4 names them. Each re-review adds the decisions made since.
+5. **Write the brief** for the reads in this session's temporary folder: the pull request, the ticket and where its decisions are written down, and each doc opened with why, and each skipped with why. It gives the reads a folder with no spaces in its path for anything they run, and never sends them into the user's checkout, even to read. Phase 4 names the docs. Each re-review adds the decisions made since.
 
 ## Phase 2 — Three Reads
 
 No input needed at this step.
 
-Run three independent agents, each given this plugin's path, `local/`, the brief and its own worktree. None sees another's findings. `local/amendments/reads.md` says how on this machine. Default: subagents, if the client has them.
+Run three independent agents, each given this plugin's path, `local/`, the brief and its own worktree. None sees another's findings. Each read starts from a different side: the data, the screen, and what the team runs, such as tests or the release. Each still covers the whole diff. `local/amendments/reads.md` says how on this machine. Default: subagents, if the client has them.
 
 Each read starts from the brief, opening what it routes to, then reviews, and writes its findings to `read-<a|b|c>.md` in this session's temporary folder, one section per finding:
 
 1. **Run the checks:** build, typecheck, lint and all tests, a package at a time if reads are running together on one machine. Undo anything a lint script changed. Rerun a failure in a part the pull request doesn't touch: if it passes alone, note both results; if it fails again, it's a finding. Note any check that can't run here.
-2. **Read the diff in the order the code runs**, from where the person using the product or the caller starts, for what the standards and the product's docs expect, for whether the code does what the person needs, and for any document the change leaves wrong.
+2. **Read the diff in the order the code runs**, from the read's own side, for what the standards and the product's docs expect, for whether the code does what the person needs, for whether every claim in the description holds, its Terms included, and for any document the change leaves wrong.
 3. **Check every claim before writing it down.**
    - A claim about behavior is traced from where the person or caller starts, not from the function the comment sits on.
    - A claim that code can change safely, and any code or command a finding recommends, is tried in the worktree, then undone so `git status` is clean. One that fails is fixed or dropped. One that would write outside the worktree isn't run, and its How I checked says so.
@@ -50,7 +50,7 @@ No input needed at this step. Read the writing style and its examples first: `wr
 
 1. **Combine the same finding.** Keep the clearest, and carry over anything another read had that it lacks.
 2. **Settle disagreements.** Check the claim again in a worktree. One the user has to settle becomes a Call.
-3. **Check every kept claim again** as Phase 2 step 3 says, including any code or wording written while combining. A claim that doesn't hold is dropped.
+3. **Check every kept claim again** as Phase 2 step 3 says, including any code or wording written while combining. A claim that doesn't hold is dropped. Check each suggestion against what's around it. Code: in the state it will run in, beside the code it copies, and on every way out. Wording: against every case it covers, the review's other comments, and how a reader would take it. A Call's option names what it keeps, and each comment or doc it makes wrong.
 4. **Set each kind:**
    - A finding that contradicts a recorded ticket decision is a Call that names the decision, never a Fix.
    - Anything held only in short-term memory is a Nit or a Question, never a Fix or a Call.
@@ -65,9 +65,9 @@ No input needed at this step. Read the writing style and its examples first: `wr
    - It would lead the next person to change this code into a bug. A name that could be better isn't enough.
 6. **Separate what this change didn't cause.** A problem in code this pull request didn't write, outside what its description promises, isn't a comment. Name it for the user in Phase 4.
 7. **Keep the Questions that bear on the test,** including whether a check that couldn't run here passed. List every folder or suite a Question about checks covers, from the repository, not from memory. New behavior a long-term standard says should have a test, and has none that would fail without it, goes in one Fix per pull request, listing each case. Where the standards say that behavior doesn't get a test, it's nothing to raise.
-8. **Keep the Nits to five per pull request.** A Nit is a preference, a standard about how code reads, or anything else that only tidies, such as a misplaced comment. It's never a defect. Keep the five most worth making: first what the most reads found, then what breaks an explicit long-term rule. Five counts the review as first posted.
+8. **Keep every Nit that holds.** A Nit is a preference, a standard about how code reads, or anything else that only tidies, such as a misplaced comment. It's never a defect.
 9. **Write the body** as `examples/body.md` shows. It opens with a whiteboard paragraph in the reviewer's own words, from the code it read, never the description's: the problem the person has today, and how this changes it.
-10. **Write each comment** as its example shows, to `review.json` in this session's temporary folder, in the shape GitHub's reviews API takes: `event: COMMENT`, the head as `commit_id`, the body, and each inline comment with `path`, `line` and `side: RIGHT` on a line in the diff, which can be an unchanged line inside a hunk. A finding outside the diff goes on the nearest changed line and names the file and lines it's about. Put comments in the order of the pull request's changes, from what the person does. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, as `examples/call-code.md` shows.
+10. **Write each comment** as its example shows, to `review.json` in this session's temporary folder, in the shape GitHub's reviews API takes: `event: COMMENT`, the head as `commit_id`, the body, and each inline comment with `path`, `line` and `side: RIGHT` on a line in the diff, which can be an unchanged line inside a hunk. A finding outside the diff goes on the nearest changed line and names the file and lines it's about. A Question always gets its own thread, on the nearest changed line. So does a finding about the description. Put comments in the order of the pull request's changes, from what the person does. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, as `examples/call-code.md` shows.
 
 ## Phase 4 — Process
 
@@ -79,7 +79,7 @@ On a yes, walk it in this order, one message each:
 
    > ⏸️ **GATE → User.** Say it's understood, or ask until it is.
 
-2. **The Calls,** each with the problem as the reviewer sees it, the decision the author has to make, the reviewer's recommendation with its reasoning, and the alternative. The user isn't choosing; they're confirming each Call is real and correct, since a Call can block a pull request and their name is on it. After the Calls, in a line each: the counts of each kind, the path to `review.json`, what was opened and skipped, what this change didn't cause, and each dropped finding. With no Calls, this is one line and the counts.
+2. **The Calls,** each with the problem as the reviewer sees it, the decision the author has to make, the reviewer's recommendation with its reasoning, and the alternative. The user isn't choosing; they're confirming each Call is real and correct, since a Call can block a pull request and their name is on it. After the Calls, in a line each: the counts of each kind, read from `review.json`, and its path; any outside fact the pull request or a Fix rests on, such as a dependency's version range, with what the reads checked it against; what was opened and skipped; what this change didn't cause, each with where it's recorded, or that it isn't; and each dropped finding. With no Calls, this is one line and the counts.
 
    > ⏸️ **GATE → User.** "Calls are right, post it", or name a Call that's wrong, a dropped finding to bring back, or say not now.
 
@@ -92,11 +92,11 @@ On "post it", post it as a comment review, never an approval: `gh api repos/<own
 No input needed until the gate. A new session makes worktree `-a` and writes the brief again, as Phase 1 says. Post no new review.
 
 1. **Update.** In worktree `-a`, `git fetch origin pull/<number>/head` and `git checkout --detach FETCH_HEAD`, reinstall dependencies if the lockfile changed, and run the local checks; the fresh read doesn't run them again. Add the decisions made since the brief was written to it. A check only the author can run, such as an end-to-end test on a device, is reported as the author's report.
-2. **One fresh read of what changed.** Run one agent, as Phase 2 does, on the diff since the last checked head and every reply since, with the brief but not the earlier review. It reads the push like a new diff.
+2. **One fresh read of what changed.** Run one agent, as Phase 2 does, on the diff since the last checked head and every reply since, with the brief but not the earlier review. It reads the push like a new diff. It follows each fix everywhere it reaches: every place a changed component shows, both ends of a gesture, every way out of a state the fix adds, and the tests that drive it. Its brief names the files in the temporary folder it may open, and the earlier drafts aren't among them. A push that only applies the review's own suggestions word for word is read by the reviewer instead, and the message says so.
 3. **Check it like a new diff.** Every reply is a claim: open each place it says changed. A reason disproved anywhere is grepped for every copy, docs and descriptions included. Every document the push writes or leaves is read against the code. Every result the author reports is held to the long-term standards.
-4. **Work through the threads.** List them with `gh api graphql -F o=<owner> -F r=<repo> -F n=<number> -f query='query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){reviewThreads(first:100){nodes{id isResolved path line comments(first:50){nodes{databaseId author{login} body}}}}}}}'`. Reply with `gh api repos/<owner>/<repo>/pulls/<number>/comments/<databaseId>/replies -f body=<text>`; open a new thread with `gh api repos/<owner>/<repo>/pulls/<number>/comments -f body=<text> -f commit_id=<head> -f path=<path> -F line=<line> -f side=RIGHT`; resolve with `gh api graphql -F id=<thread id> -f query='mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}'`. A thread resolves only when the code meets its comment, or a Question's thread says what happened. An answer alone never resolves one. A reply that relays the user's decision, and a Question the author can't answer, stay open until the user confirms or defers it at the gate. A change that doesn't match its comment gets a reply, and stays open. A new defect opens a new thread, written as Phase 3 says; a new Nit only if the review posted fewer than five. A defect in the review's own suggestion is always corrected on its thread, whatever the count. A change marked as not changing behavior that now does is named.
+4. **Work through the threads.** List them with `gh api graphql -F o=<owner> -F r=<repo> -F n=<number> -f query='query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){reviewThreads(first:100){nodes{id isResolved path line comments(first:50){nodes{databaseId author{login} body}}}}}}}'`. Reply with `gh api repos/<owner>/<repo>/pulls/<number>/comments/<databaseId>/replies -f body=<text>`; open a new thread with `gh api repos/<owner>/<repo>/pulls/<number>/comments -f body=<text> -f commit_id=<head> -f path=<path> -F line=<line> -f side=RIGHT`; resolve with `gh api graphql -F id=<thread id> -f query='mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}'`. A thread resolves only when the code meets its comment, or a Question's thread says what happened. An answer alone never resolves one. A reply that relays the user's decision, and a Question the author can't answer, stay open until the user confirms or defers it at the gate. A reply names who decided from the record, never by default. Where someone stands in for the user, such as a manager, their relay is the confirmation. A change that doesn't match its comment gets a reply, and stays open. A new defect or Nit opens a new thread, written as Phase 3 says. A defect in the review's own suggestion is corrected on its thread. A change marked as not changing behavior that now does is named.
 
-Then one message, ready whenever the user comes back: the whiteboard paragraph, then what the pull request does now, only where it changed; how each Call landed, what the author decided and whether the code does it; any new Calls, as Phase 4 shows them; anything waiting on the user's word, such as a relayed decision; then the counts of threads resolved and new Fixes and Nits, with a line only for each thread left open and why.
+Then one message, ready whenever the user comes back: the whiteboard paragraph, then what the pull request does now, only where it changed; how each Call landed, what the author decided and whether the code does it; any new Calls, as Phase 4 shows them; anything waiting on the user's word, such as a relayed decision; then each new Fix or Nit in a line, with what it would prevent and whether it holds the approval; then the count of threads resolved, with a line only for each thread left open and why.
 
 > ⏸️ **GATE → User.** "Right, post it", or name what's wrong. With new Calls, it's their acknowledgment too.
 
@@ -112,7 +112,7 @@ Once the reviewer thinks it's good to go, tell the user the pull request is read
 
 On a go:
 
-1. Check it hasn't merged, and the pushed head matches what was checked: `git diff <checked commit> <pushed head>` is empty, or each difference is named and accepted.
+1. Check it hasn't merged, and the pushed head matches what was checked: `git diff <checked commit> <pushed head>` is empty, or each difference is named and accepted. When the only new commit is a merge of main, compare the pull request's own diff against main instead, before and after, file by file. Any other change goes back through Phase 5.
 2. `local/amendments/approving.md` says whether the reviewer's account approves, at that commit, with a body saying what it covers and doesn't. Default: the user approves it themselves.
 
 ## Phase 7 — Hand to the Harvest
@@ -124,6 +124,6 @@ Once the user gives the go or the no-go, run `sop_harvest.md` straight away, in 
 - **The reviewer never edits the code, commits or pushes on the author's behalf.** Its posts are the review, its replies, new threads, resolving threads, and any approval an amendment allows.
 - **A user who defers a check only they can run** ("I'll run the end-to-end tests later") also defers the Questions only that check can answer, as a deferral, never a pass. It doesn't cover a Question the code could answer. Each counted Question's thread says it isn't checked yet, and the approval names it.
 - **Never remove a worktree another session made,** except this pull request's own once it's harvested.
-- **Every write to GitHub in Phases 4 to 6 is made by the session the user is talking to.** A read can be an agent, and writes can't be delegated to one.
+- **Every write to GitHub in Phases 4 to 6 is made by the session the user is talking to.** A read can be an agent, and writes can't be delegated to one, with one exception. Where a manager stands in for the user, its reviewer runs every phase, keeps the ledger and makes the writes. The go is still the user's own, and the manager sends the approval on it.
 
 The output of this procedure is a review, and its examples are `writing-styles/review-comments/examples/`.
