@@ -19,7 +19,3 @@ Today, an operator who adds the wrong sandwich to an order has to cancel the who
 - An operator who added the wrong sandwich can now tap ✕ on its row, instead of cancelling the whole order and retyping its name and pickup time.
 - Removing a sandwich asks first, then its row goes and the total drops by its price. There's no undo after that.
 - Removing the last sandwich leaves an order with nothing in it.
-
-## Questions
-
-- Should the ✕ also appear on Receipt, or only here? The description doesn't say, and Receipt lists the same rows.

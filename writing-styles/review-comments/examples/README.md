@@ -4,7 +4,7 @@ One review of one pull request at the PB&J Machine Company: #212, which adds a R
 
 | File | What It Shows |
 |---|---|
-| [`body.md`](body.md) | The review's body: what the pull request does in product language, then restated as the reviewer understood it, and any overall Questions |
+| [`body.md`](body.md) | The review's body: what the pull request does in product language, then restated as the reviewer understood it |
 | [`call-product.md`](call-product.md) | A product decision, left to the author with the reviewer's recommendation |
 | [`call-code.md`](call-code.md) | A code decision, left to the author with the reviewer's recommendation |
 | [`fix-changes-behavior.md`](fix-changes-behavior.md) | A Fix the person using the product would notice, with its journey; then two from other pull requests, a defect in a library's default, and one on a single platform |
