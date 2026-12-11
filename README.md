@@ -1,6 +1,6 @@
 # Code Review
 
-**Version:** 3.1.0. Upgrading an install from 2.x: [`migrations/sop_migrate-2-to-3.md`](migrations/sop_migrate-2-to-3.md).
+**Version:** 3.2.0. Upgrading an install from 2.x: [`migrations/sop_migrate-2-to-3.md`](migrations/sop_migrate-2-to-3.md).
 
 ## What Is Code Review?
 
@@ -16,9 +16,9 @@ It's built for work, where the author is a colleague, reviews run over days, and
 
 **Review.** The reviewer reads what it knows, then starts three independent reads of the pull request, and an orchestrator weighs them into one review. When it's ready, it asks "Process it?", then walks the user through it: what the pull request does in product language, which the user confirms they understand, then each Call, which the user confirms is real. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's. On "Calls are right, post it", it posts. Every stop says who has the ball. Each re-review checks the author's push like a new diff, then walks the user through what changed. The user gives the final approval.
 
-**Harvest,** without the user. The reviewer learns from what the user corrected, promotes a correction that keeps coming back into a rule, and, once the pull request has merged, brings the product's docs up to date. It tells the user what changed in a short note and asks nothing.
+**Harvest,** without the user. The reviewer learns from what the user corrected, promotes a correction that keeps coming back into a rule, and notes which product docs haven't been checked against the change. It tells the user what changed in a short note and asks nothing.
 
-**Update the wiki,** whenever the user says, or from a harvest. It reads everything merged since the product's docs were last synced, reviewed or not, checks what each change made wrong against the code, and writes it where the docs live. A change in a git repository waits on a branch for `push the wiki`.
+**Update the wiki,** whenever the user says. It reads everything merged since the product's docs were last synced, reviewed or not, checks what each change made wrong against the code, and writes it where the docs live. A change in a git repository waits on a branch for `push the wiki`.
 
 The whole flow is `docs/cpf_code-review.md`, and each procedure has its own CPF beside it.
 
@@ -55,7 +55,7 @@ code-review/
 │           └── README.md            ← index of this directory
 └── local/                           ← git-ignored; the install, never published
     ├── README.md                    ← index of this directory
-    ├── ledger.md                    ← what's open, who has the ball, and docs waiting on a merge
+    ├── ledger.md                    ← what's open, who has the ball, and docs not yet checked
     ├── coding-standards/            ← how the user writes code
     │   ├── README.md                ← index, and references the user can't change
     │   ├── short-term.md            ← in flight
@@ -98,7 +98,7 @@ A review's body opens with what the pull request does, in product language, then
 - **Code call:** the same, for a decision about how the code is written, such as two standards that disagree.
 - **Fix:** a code change the pull request's author should make.
 - **Nit:** a preference.
-- **Question:** something the reviewer couldn't find out for itself.
+- **Question:** something the reviewer couldn't find out for itself. What the code answers but someone has to accept is a Call.
 
 Every Call is the author's to decide. It carries the reviewer's recommendation, labeled as the reviewer's, and the user confirms it's real before it's posted.
 
