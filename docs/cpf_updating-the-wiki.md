@@ -1,8 +1,8 @@
 # Core Product Flow — Merged Changes to Up-to-Date Product Docs
 
 **Created:** 2026-11-24
-**Updated:** 2026-11-24
-**Context:** Starts when the user says `update the wiki`, or a harvest runs for a merged pull request. Ends when the product's docs are committed where they live, and pushed on `push the wiki`.
+**Updated:** 2026-12-11
+**Context:** Starts when the user says `update the wiki`. Ends when the product's docs are committed where they live, and pushed on `push the wiki`.
 
 ## Summary
 
@@ -46,7 +46,7 @@ PHASE 4: PUSH (on the user's word)
 
 **Step 1: The product's docs, and the commit they're synced through.** The product's row in `local/product/README.md` says where its docs live and how a change lands there. The docs' own README names the last commit they're synced through. With none yet, the user says where to start.
 
-**Step 2: Everything merged since then.** On each of the product's repositories, reviewed or not. A harvest's call reaches only its own product, and still covers everything since the synced commit, not only that pull request.
+**Step 2: Everything merged since then.** On each of the product's repositories, reviewed or not, and not only the pull requests with a Docs behind row.
 
 ---
 
@@ -82,5 +82,6 @@ PHASE 4: PUSH (on the user's word)
 
 | Symptom | Where it died | What it means |
 |---|---|---|
+| The docs hadn't been checked in weeks, and nobody knew | Step 1 | Nothing starts an update but the user. `review status` says how many pull requests have merged since the last check, and when that was |
 | A product-doc change waited on two agents agreeing and never landed | Step 3 | A change was held for a vote. Each claim is checked against the code instead |
 | A push to a docs source was refused, and the change sat in a file nobody looked at | Step 6 or 8 | It wasn't on a branch with a Waiting to push row, so nothing said it was still owed |

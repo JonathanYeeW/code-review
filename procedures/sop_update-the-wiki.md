@@ -1,6 +1,7 @@
 # SOP — Update the Wiki
 
 **Created:** 2026-11-24
+**Updated:** 2026-12-11
 **Purpose:** Bring a product's docs up to date with everything merged since they were last synced, reviewed or not, checked against the code, and committed where the docs live. What the user sees is `docs/cpf_updating-the-wiki.md`.
 
 ---
@@ -8,8 +9,6 @@
 ## Trigger
 
 The user says `update the wiki`, or "these went in, update the wiki", naming a product or a release. Begin Phase 1.
-
-Phase 2 step 3 of `sop_harvest.md`, for a merged pull request. Begin Phase 1, for its product.
 
 The user says `push the wiki`. Begin Phase 4.
 
@@ -24,7 +23,7 @@ No input needed at this step, unless the product is unclear.
    - Docs in a git repository: `git -C <checkout> fetch origin`. If `local/ledger.md` has a Waiting to push row for this product, continue on its branch; otherwise `git -C <checkout> worktree add -b wiki/<date> ../<repo>-wiki-<session> origin/HEAD`.
    - Docs in `local/product/<product>/`: write there.
    - Docs somewhere with no git, such as Notion: write there, with no history forced on it.
-3. **List what merged** since the synced commit, on each of the product's repositories: `gh pr list --state merged --base <default branch> --search "merged:>=<the synced commit's date>" --json number,title,body,mergeCommit`, keeping those whose merge commit isn't already in the synced commit's history. With no synced commit yet, ask the user where to start.
+3. **List what merged** since the synced commit, on each of the product's repositories: `gh pr list --state merged --base <default branch> --search "merged:>=<the synced commit's date>" --limit 200 --json number,title,body,mergeCommit`, keeping those whose merge commit isn't already in the synced commit's history. With no synced commit yet, ask the user where to start.
 4. Read any notes for this product its row names, such as findings waiting for an update. Each is a claim to check like any other.
 
 ## Phase 2 — What It Made Wrong
@@ -62,4 +61,4 @@ On `push the wiki`, for each Waiting to push row: push its branch, or open a doc
 ## Notes
 
 - **The update never edits the code.** It writes docs only.
-- **A harvest's call reaches only the merged pull request's product,** and the update covers everything merged since the synced commit, not only that pull request.
+- **The update covers everything merged** since the synced commit, not only the pull requests with a Docs behind row.

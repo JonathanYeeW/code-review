@@ -1,12 +1,12 @@
 # Core Product Flow — Fresh Install to a Seasoned Reviewer
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-09
+**Updated:** 2026-12-11
 **Context:** Starts when the user puts the plugin somewhere their LLM can read it. Ends when the user's corrections have become rare.
 
 ## Summary
 
-This document is the whole path of Code Review, seen from the user's side. The flow has three phases: the user sets up an install, the reviewer reviews real pull requests, and it harvests what each one taught it, bringing the product's docs up to date as changes merge. Read it to place every other file: each phase names the CPF and procedure that hold its detail.
+This document is the whole path of Code Review, seen from the user's side. The flow has three phases: the user sets up an install, the reviewer reviews real pull requests, and it harvests what each one taught it. Read it to place every other file: each phase names the CPF and procedure that hold its detail.
 
 ## Flow at a Glance
 
@@ -40,7 +40,7 @@ PHASE 3: HARVEST (the reviewer, on its own)
 
   13. What did this teach about how the user likes code written?
   14. The reviewer updates its standards, promoting what keeps coming back
-  15. The product's docs, once the pull request has merged
+  15. A note of which product docs are still to be checked
   16. The user gets a short note
 
        → back to step 6 on the next pull request
@@ -82,23 +82,23 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 
 **Step 9: The user processes it: what it does, then the Calls.** The user confirms they understand what the pull request does, then that each Call is real and correct. They don't decide the Calls.
 
-**Step 10: "Calls are right, post it."** Nothing is posted without the user's word. An amendment says how posting works on this machine. The reviewer never messages another session, so the user tells the author.
+**Step 10: "Calls are right, post it."** Nothing is posted without the user's word, or the word of a manager standing in for them. An amendment says how posting works on this machine. The reviewer never messages another session, so the user tells the author.
 
 **Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push and follows each fix everywhere it reaches, every reply is checked as a claim, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
 
-**Step 12: The reviewer says it's ready, and the user gives the go or the no-go.** The reviewer names anything an approval would leave out. Nothing merges on the reviewer's word alone.
+**Step 12: The reviewer says it's ready, and the user gives the go or the no-go.** The reviewer names anything an approval would leave out, and any new promise nobody has run. Nothing merges on the reviewer's word alone.
 
 ---
 
 ## Phase 3: Harvest
 
-The reviewer turns what happened into what the next review knows. It runs on its own once the user has decided, without waiting for the merge, and asks nothing, except, when the user starts one by hand on a pull request still open, whether it was a go, and, in a later session on the user's own sign-in, which replies under their name are theirs. The detail is in `cpf_harvesting.md`, and the procedure is `sop_harvest.md`.
+The reviewer turns what happened into what the next review knows. It runs on its own once the user has decided, without waiting for the merge unless a manager stands in for the user, and asks nothing, except, when the user starts one by hand on a pull request still open, whether it was a go, and, in a later session on the user's own sign-in, which replies under their name are theirs. The detail is in `cpf_harvesting.md`, and the procedure is `sop_harvest.md`.
 
 **Step 13: What did this teach about how the user likes code written?** A correction is anything the user changed, closed or overruled, or had to ask about. A new one goes into short-term memory, in the user's words.
 
 **Step 14: The reviewer updates its standards, promoting what keeps coming back.** A correction that has come back two or three times, by judgment rather than a count, becomes a long-term rule, with no question to the user. Entries that never came back drop off. Every change is a commit in `local/`, so git is the undo.
 
-**Step 15: The product's docs, once the pull request has merged.** The harvest runs `update the wiki`, which writes what the merge made wrong in the docs and waits for `push the wiki` to push it.
+**Step 15: A note of which product docs are still to be checked.** A pull request usually carries its own docs. The harvest adds a Docs behind row for the rest, and the user says `update the wiki` when they want them checked. `review status` says how many pull requests have merged since the last check, and when that was.
 
 **Step 16: The user gets a short note.** It says what changed, or that nothing did, and leaves out the thinking behind it.
 
@@ -116,5 +116,5 @@ The flow ends gradually rather than at a step. Corrections are common in the fir
 | Nobody knew who had the ball after the review was posted | Step 10 | A stop ended without a ball line, or the ledger wasn't updated |
 | A false reply resolved a thread, or a wrong doc line in a push went through | Step 11 | The push was checked against its threads, not like a new diff |
 | A comment cites a rule the user can't find | Step 14 | The rule isn't written down where the comment says |
-| A product-doc change never landed | Step 15 | It waited on something other than `push the wiki`, with no Waiting to push row |
+| A product-doc change never landed | Step 15 | Nobody said `update the wiki`, or it waited on something other than `push the wiki`, with no Waiting to push row |
 | A plugin update overwrites something the user changed | Step 4 | The change was made to the plugin instead of an amendment |

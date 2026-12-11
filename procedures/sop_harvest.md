@@ -1,14 +1,14 @@
 # SOP — Harvest a Review
 
 **Created:** 2026-11-06
-**Updated:** 2026-11-24
-**Purpose:** Turn one review into what the next review starts from: updated coding standards, the product's docs brought up to date if it merged, committed, and a short note to the user with no questions. What the user sees is `docs/cpf_harvesting.md`.
+**Updated:** 2026-12-11
+**Purpose:** Turn one review into what the next review starts from: updated coding standards, and a row for product docs still to be checked, committed, and a short note to the user with no questions. What the user sees is `docs/cpf_harvesting.md`.
 
 ---
 
 ## Trigger
 
-Phase 7 of `sop_review-a-pr.md`, straight away. Don't wait for the merge.
+Phase 7 of `sop_review-a-pr.md`, straight away. Don't wait for the merge, unless a manager stands in for the user, as that procedure's Notes say.
 
 Or the user says `harvest <pull request>`, for a review that wasn't harvested at the time. A merged pull request counts as a go, and the commit the review approved as the approved commit, or its merge commit if it wasn't approved. One closed without merging counts as a no-go, at the last head the review checked. For one still open, ask the user which it is.
 
@@ -34,15 +34,15 @@ No input needed at this step. Read `local/amendments/README.md` first, and use t
 
 No input needed at this step.
 
-1. **Short-term.** Update `local/coding-standards/short-term.md` in the shape the example shows. Remove any entry that hasn't been seen in about 20 harvested pull requests since it last changed, counting the distinct pull requests `git -C local log --grep '^harvest'` names, not the commits.
-2. **Long-term.** Write a promotion or an exception into `local/coding-standards/long-term/`, in the folder and shape its `CONTRIBUTING.md` says, or, without one, as the example shows, and remove the short-term entry. Update the folder's README. Never change `local/system/` or a References row's source: a lesson about how a system is built goes in the note.
-3. **The product's docs.** If the pull request has merged, run `sop_update-the-wiki.md` for its product. If not, add a row under Docs behind in `local/ledger.md`, adding the section if the ledger has none, so `review status` says when it merges.
+1. **Short-term.** Update `local/coding-standards/short-term.md` in the shape the example shows. Remove any entry seen once that hasn't been seen again in about 20 harvested pull requests since it last changed, counting the distinct pull requests `git -C local log --grep '^harvest'` names, not the commits. One seen more than once stays until it's promoted or marked no. One marked no stays, so it isn't proposed again.
+2. **Long-term.** Write a promotion or an exception into `local/coding-standards/long-term/`, in the folder and shape its `CONTRIBUTING.md` says, or, without one, as the example shows, and remove the short-term entry. Update the folder's README. Where a manager stands in for the user, this step waits for its word: commit the rest, leave the short-term entry, and name the change in the note. Never change `local/system/` or a References row's source: a lesson about how a system is built goes in the note.
+3. **The product's docs.** Add a row under Docs behind in `local/ledger.md`, adding the section if the ledger has none: the pull request, its product, whether it has merged, and which docs it changed. The harvest never runs `update the wiki`, which is its own run on the user's word. A repository whose docs land with each change, and name no synced commit, gets no Docs behind row. A repository missing from `local/product/README.md` gets its row there.
 4. **The ledger.** Remove the review's row from `local/ledger.md`. A lesson about how a review runs, or a comment that shows the style somewhere the plugin's examples don't, goes under Plugin suggestions, never into the plugin.
 5. **Commit `local/`,** in its own repository, with a message starting `harvest` and naming the pull request. It has no remote.
 
 ## Phase 3 — Tell
 
-Send one message, in the shape the example shows: what changed under each heading, or that nothing did, any rule promoted, in a line, what `update the wiki` changed or what it's waiting on, any comment whose claim proved false or that fell short, and any plugin suggestion. Leave out the reasoning. Ask nothing; git is the undo, and the user can say to take a promotion back.
+Send one message, in the shape the example shows: what changed under each heading, or that nothing did, any rule promoted, in a line, any Docs behind row added, any comment whose claim proved false or that fell short, and any plugin suggestion. Leave out the reasoning. Ask nothing; git is the undo, and the user can say to take a promotion back.
 
 ---
 
@@ -77,7 +77,7 @@ A note, after #221 at the PB&J Machine Company:
 ```
 Harvest of #221
 Coding standards: 1 updated in short-term, 1 promoted: "a helper with one caller goes inline" (writing/functions.md)
-Product docs: wiki_orders.md now says a removed sandwich lowers the total; waiting on `push the wiki`
+Product docs: Docs behind row added; it merged and changed wiki_orders.md
 Nothing removed
 Plugin suggestion: a re-review should grep every copy of a reason it disproves
 ```
