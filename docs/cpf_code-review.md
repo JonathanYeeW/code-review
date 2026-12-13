@@ -79,6 +79,7 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 - A claim that doesn't hold against the code is dropped, because a wrong comment costs the user a read.
 - Each comment is a Call, a Fix, a Nit or a Question, written the way `writing-styles/review-comments/` shows.
 - Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's.
+- A fresh read tries each of the review's own suggestions as the author would, since an author may apply one on trust.
 
 **Step 9: The user processes it: what it does, then the Calls.** The user confirms they understand what the pull request does, then that each Call is real and correct. They don't decide the Calls.
 
