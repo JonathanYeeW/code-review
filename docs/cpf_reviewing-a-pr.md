@@ -73,11 +73,11 @@ The reviewer works alone, and changes nothing that anyone else can see.
 
 - **What's changing:** the pull request and its ticket, since a recorded decision is a product call already made.
 - **What's known:** the product's docs, the coding standards and the system knowledge for the areas the pull request touches, and any References row that covers this repository. The reviewer reads the short-term standards in full, and the brief carries the ones that bear on this change.
-- **The brief** names the ticket and where its decisions are written, and each document opened and each skipped, with why. It gives the reads a folder with no spaces in its path for anything they run, and never sends them into the user's checkout, even to read. It names the only files in the temporary folder a read may open. Every read starts from it, the user sees it at step 9, and each re-review adds the decisions made since.
+- **The brief** names the ticket and where its decisions are written, and each document opened and each skipped, with why. It gives the reads a folder with no spaces in its path for anything they run, and never sends them into the user's checkout, even to read. It names the only files in the temporary folder a read may open, by full path, each checked to exist. Every read starts from it, the user sees it at step 9, and each re-review adds the decisions made since.
 
-**Step 3: Three independent reads.** Each read has its own copy of the code, from a fresh clone when there's no checkout to use, and sees nothing of the others' work, because separate reads find different things. Each runs the checks itself, and reads the diff in the order the code runs, checking that every claim in the description holds, its Terms included. A read opens every doc the brief names, in full, and lists any it didn't.
+**Step 3: Three independent reads.** Each read has its own copy of the code, from a fresh clone when there's no checkout to use, and sees nothing of the others' work, because separate reads find different things. Each runs the checks itself, noting the runtime's version, and reads the diff in the order the code runs, checking that every claim in the description holds, its Terms included. A read opens every doc the brief names, in full, and lists any it didn't.
 
-Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does.
+Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does, including right after the merge, before anything it calls is built.
 
 **Step 4: Every claim checked before it's written down.** A wrong comment costs the user a read, and it can be applied by someone who trusts it.
 
@@ -106,11 +106,12 @@ Then it goes out only if its claim still holds when checked again, and one of th
 - It leaves a document the install points to, a comment or a test name wrong. A line true in only one state is wrong unless it names the state. One that's only incomplete doesn't meet this.
 - It would lead the next person to change this code into a bug. A name that could be better isn't enough.
 
-Each suggestion is checked against everything it reaches: every state it can run in, every caller, what comes after it, and every other line that says the old thing.
 
 The number of reads that found a Fix or Call doesn't decide whether it goes out. Everything else is dropped, with three exceptions: every Nit that holds, a Question that bears on the test, and one Fix listing the tests a standard says new behavior should have. Dropped findings, and problems this change didn't cause, are listed for the user at step 9.
 
-**Step 6: One review written, every Call left to the author.** It follows `writing-styles/review-comments/`: a body that opens with a whiteboard paragraph in the reviewer's own words, from the code it read, never the description's, and one comment per finding. A Question always gets its own thread, on the nearest changed line. So does a finding about the description. Comments go in the order the person meets the changes, then the ones they never see, such as tests and docs. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, such as "The reviewer's recommendation, not decided by Sam."
+**Step 6: One review written, every Call left to the author.** It follows `writing-styles/review-comments/`: a body that opens with a whiteboard paragraph in the reviewer's own words, from the code it read, never the description's, and one comment per finding. A Question always gets its own thread, on the nearest changed line. So does a finding about the description. Comments go in the order the person meets the changes, then the ones they never see, such as tests and docs, and each goes on a line inside the diff's hunks.
+
+Then a fresh read, which saw none of the reads, applies each of the review's own suggestions as the author would, a remedy a Question names and a Call's options included, and checks it against everything it reaches: every state, the failure of anything it adds, everything that reads what it changes, a library's own source, each word that widens a claim, and every other line that says the old thing. The author may apply a suggestion on trust, so a wrong one costs more than a wrong finding. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, such as "The reviewer's recommendation, not decided by Sam."
 
 ---
 
@@ -118,7 +119,7 @@ The number of reads that found a Fix or Call doesn't decide whether it goes out.
 
 The user's name goes on the review, so they understand it before it's posted. They aren't asked to decide anything in it.
 
-**Where a manager stands in for the user,** running the ticket with the reviewer as its agent, that reviewer runs every phase, keeps the ledger and makes the writes. Every gate but the go is the manager's: it may take the walk in one message, skip a gate, or answer one in advance, and the reviewer's report says which. It's shown every comment and reply in full, since it rules on each. A Question the manager settles itself is resolved, with a reply that says it was the manager's ruling. The go is still the user's own, and the manager sends the approval on it. The harvest runs when the manager says the pull request has merged, and a change to a long-term standard waits for its word.
+**Where a manager stands in for the user,** running the ticket with the reviewer as its agent, that reviewer runs every phase, keeps the ledger and makes the writes. Every gate but the go is the manager's: it may take the walk in one message, skip a gate, or answer one in advance, and the reviewer's report says which. It's shown every comment and reply in full, since it rules on each: in a file it can open, rendered from `review.json`, with a line per comment in the message in place of Phase 4 step 2's titles. When it says to post nothing new, every post waits, a correction to the review's own suggestion included. A Question the manager settles itself is resolved, with a reply that says it was the manager's ruling. The go is still the user's own, and the manager sends the approval on it. The harvest runs when the manager says the pull request has merged, and a change to a long-term standard waits for its word.
 
 **Step 7: "The review is ready. Process it?"** The review waits for the user, who may be away when it's done.
 
@@ -126,7 +127,7 @@ The user's name goes on the review, so they understand it before it's posted. Th
 
 **Step 9: The Calls, acknowledged as real and correct.** Each Call comes with the problem as the reviewer sees it, the decision the author has to make, the reviewer's recommendation and the alternative. The user isn't choosing, since the author decides. They're confirming each Call is real and correct, because a Call can block a pull request. Then, in a line each: the counts, read from the review as written, with the title of each Fix and Question; any outside fact the pull request or a Fix rests on, such as a dependency's version range, with what the reads checked it against; what was opened and skipped; what this change didn't cause, each with where it's recorded, or that it isn't; and each dropped finding.
 
-**Step 10: "Calls are right, post it."** Or the user names a Call that's wrong, which is rewritten or dropped and shown again, a dropped finding to bring back, or says not now, which posts nothing. It posts as a comment review, never an approval, from the user's own GitHub sign-in unless an amendment says otherwise. Ball: the author, and the user tells them the review is up.
+**Step 10: "Calls are right, post it."** Or the user names a Call that's wrong, which is rewritten or dropped and shown again, a dropped finding to bring back, or says not now, which posts nothing. It posts as a comment review, never an approval, from the user's own GitHub sign-in unless an amendment says otherwise. Ball: the author, and the user tells them the review is up. A pull request that merged before any review gets no post: the user sends the author the review, and the fixes come in a new pull request, reviewed as any other.
 
 ---
 
@@ -161,7 +162,7 @@ The user can defer a check only they can run ("I'll run the end-to-end tests lat
 
 **Step 15: The user gives the go or the no-go.** The reviewer asks once it thinks the pull request is good to go, with the whiteboard paragraph, the commit it checked, what an approval would leave out, each new promise in the docs or the description that was only traced in the code and never run, with how to run it, and any Question still open. The user reads the code and decides, or sends what still needs changing back through Phase 4.
 
-- The commit on GitHub is compared with what was checked before anything is approved. When the only new commit is a merge of main, compare the pull request's own diff against main instead, before and after, file by file. Any other change goes back through Phase 4. The user approves it themselves, unless an amendment lets the reviewer's account approve on their word.
+- The commit on GitHub is compared with what was checked before anything is approved. When the only new commit is a merge of main, compare the pull request's own diff against main instead, before and after, file by file. Any other change goes back through Phase 4. The user approves it themselves, unless an amendment lets the reviewer's account approve on their word. Every number in the approval is counted at that commit.
 - If the author merged first, nothing is approved. The reviewer checks what merged and says what it leaves out.
 
 Once the user has decided, the harvest in `cpf_harvesting.md` runs.
@@ -176,10 +177,11 @@ Once the user has decided, the harvest in `cpf_harvesting.md` runs.
 | A finding the user wanted never went out | Step 5 | The orchestrator dropped it. Bringing it back at step 10 teaches the next harvest what was missed |
 | A comment fought a decision already made | Step 2 or 5 | The ticket's decisions weren't read, or the finding went out as a Fix |
 | The author's reply said Sam picked an option on a Call Sam never decided | Step 6 | The recommendation wasn't labeled as the reviewer's, not decided by Sam |
-| The author applied the review's suggestion, and it was wrong | Step 5 | The suggestion was checked alone, not against everything it reaches |
+| The author applied the review's suggestion, and it was wrong | Step 6 | The suggestion was checked alone, not against everything it reaches |
 | A Question was never closed | Step 6 | It went in the body, where it has no thread |
 | A bug showed only when two things happened at once | Step 3 | The read from the screen tried one thing at a time |
 | A standard went unchecked | Step 3 or 5 | Every read skipped it, and nobody read the diff against it |
+| A post came back "Line could not be resolved" | Step 6 | A comment's line was outside the diff's hunks |
 | The same review was posted twice | Step 10 | A post that errored had gone through, and it was posted again |
 | Nobody knew who had the ball after the review was posted | Step 10 | A stop ended without a ball line, or the ledger wasn't updated |
 | A thread was resolved on the author's reply, and the reply was false | Step 13 | An answer was taken as the fix. Only code that meets the comment resolves a thread |

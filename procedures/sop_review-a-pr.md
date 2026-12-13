@@ -1,7 +1,7 @@
 # SOP — Review a Pull Request
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-11
+**Updated:** 2026-12-13
 **Purpose:** Review a pull request with three independent reads, walk the user through it until they can put their name on it, post it, and see it through to their final approval. What the user sees is `docs/cpf_reviewing-a-pr.md`.
 
 ---
@@ -24,9 +24,9 @@ No input needed at this step.
 
 1. Read `local/amendments/README.md`. Steps that name a default say which amendment replaces it.
 2. Make one copy of the code per read, never using the checkout the user works in. Find the checkout in `local/product/README.md`, then `git -C <checkout> fetch origin`, `git -C <checkout> worktree add --detach ../<repo>-review-<number>-<session>-a origin/HEAD`, then `-b` and `-c`, where `<session>` is unique to this session. In each, `git fetch origin pull/<number>/head`, `git checkout --detach FETCH_HEAD`, install dependencies, and build what the checks depend on. With no checkout, or one the user or a manager has ruled out, clone the repository into this session's temporary folder and add the worktrees from there. A repository with no row in `local/product/README.md` gets one at the harvest.
-3. **What's changing.** `gh pr view <number> --json title,body,baseRefName,headRefName,files,commits`. If it names a ticket and the ticket's decisions are written down, read them.
+3. **What's changing.** `gh pr view <number> --json title,body,baseRefName,headRefName,files,commits,state,mergedAt`. If it names a ticket and the ticket's decisions are written down, read them.
 4. **What's known.** Open each at its README and follow its routing to the areas the pull request touches: the product's docs, from its row in `local/product/README.md`; `local/coding-standards/long-term/README.md`, which names what every review reads; `local/system/README.md`; and every References row that covers this repository. Read `local/coding-standards/short-term.md` in full, and copy into the brief the rule line of each entry that bears on this change. The reads don't open the file.
-5. **Write the brief** for the reads in this session's temporary folder: the pull request, the ticket and where its decisions are written down, and each doc opened with why, and each skipped with why. It gives the reads a folder with no spaces in its path for anything they run, and never sends them into the user's checkout, even to read. It names the only files in the temporary folder a read may open. Phase 4 names the docs. Each re-review adds the decisions made since.
+5. **Write the brief** for the reads in this session's temporary folder: the pull request, the ticket and where its decisions are written down, and each doc opened with why, and each skipped with why. It gives the reads a folder with no spaces in its path for anything they run, and never sends them into the user's checkout, even to read. It names the only files in the temporary folder a read may open, by full path, each checked with `ls`. Phase 4 names the docs. Each re-review adds the decisions made since.
 
 ## Phase 2 — Three Reads
 
@@ -37,14 +37,14 @@ Run three independent agents, each given this plugin's path, `local/`, the brief
 Each read starts from a different side, and still covers the whole diff:
 
 - **The data:** what's stored, sent and read back.
-- **The screen.** This read tries several things at once, such as two rows leaving together, and every order of a few quick taps and their answers, with one failing or none. The result is held to what the person asked for, not only to what the server has. With no screen, it runs the change as its caller does, such as walking the steps against a tool's real answers, through an interruption, a clash and a wrong id.
+- **The screen.** This read tries several things at once, such as two rows leaving together, and every order of a few quick taps and their answers, with one failing or none. The result is held to what the person asked for, not only to what the server has. With no screen, it runs the change as its caller does, such as walking the steps against a tool's real answers, through an interruption, a clash, a wrong id, and a tool it calls that isn't built yet, as right after the merge.
 - **What the team runs,** such as tests or the release. This read takes out each guard the change adds, one at a time, and runs the tests it touches. One that breaks none is a case with no test.
 
 In a repository of procedures there's nothing to build or test. Instead, each read follows the changed procedures on made-up folders and runs their commands there. The three sides are the data, meaning the files the procedure reads and writes, what the user is asked, and how a change lands. A finding changes behavior when an LLM following the text would do something different.
 
 Each read starts from the brief, opening what it routes to, then reviews, and writes its findings to `read-<a|b|c>.md` in this session's temporary folder, one section per finding:
 
-1. **Run the checks:** build, typecheck, lint and all tests, a package at a time if reads are running together on one machine. Undo anything a lint script changed. Rerun a failure in a part the pull request doesn't touch: if it passes alone, note both results; if it fails again, it's a finding. Note any check that can't run here.
+1. **Run the checks:** build, typecheck, lint and all tests, a package at a time if reads are running together on one machine. Undo anything a lint script changed. Rerun a failure in a part the pull request doesn't touch: if it passes alone, note both results; if it fails again, it's a finding. Note any check that can't run here, and the runtime's version, such as `node -v`.
 2. **Read the diff in the order the code runs**, from the read's own side, for what the standards and the product's docs expect, for whether the code does what the person needs, for whether every claim in the description holds, its Terms included, and for any document the change leaves wrong.
 3. **Check every claim before writing it down.**
    - A claim about behavior is traced from where the person or caller starts, not from the function the comment sits on.
@@ -58,10 +58,7 @@ No input needed at this step. Read the writing style and its examples first: `wr
 
 1. **Cover what was skipped, then combine.** Before combining, read the diff against each doc that a read skipped, unless another read opened it in full, and name those docs in Phase 4. Then combine the same finding: keep the clearest, and carry over anything another read had that it lacks.
 2. **Settle disagreements.** Check the claim again in a worktree. One the user has to settle becomes a Call.
-3. **Check every kept claim again** as Phase 2 step 3 says, including any code or wording written while combining. A claim that doesn't hold is dropped. Check each suggestion, a remedy a Question names included, against everything it reaches.
-   - **Code:** in every state it can run in, beside the code it copies, on every way out, and for every caller of something shared. Code that orders saves is run through every order they can land in. Something that blocks, moves or adds to a screen or a journey is checked against what's there at rest and the steps after it. Each half of a guard gets a test.
-   - **Wording:** against every case it covers, the review's other comments, and how a reader would take it. Wording in a procedure is also followed through a stop and a resume, a conflict, and the way back.
-   - **Both:** a Call's option names what it keeps, and every suggestion names each comment, doc, message and test name it makes wrong, found by searching for the old words.
+3. **Check every kept claim again** as Phase 2 step 3 says, including any code or wording written while combining. A claim that doesn't hold is dropped. Suggestions are tried here too, and again by a fresh read at step 11.
 4. **Set each kind:**
    - A finding that contradicts a recorded ticket decision is a Call that names the decision, never a Fix. Where the code is right and the recorded decision is worded too narrowly, the Call recommends rewording the decision.
    - A finding the code answers, but someone has to accept, such as a cost the change leaves behind, is a Call. Naming the cost meets the test. A Question is only something the reviewer couldn't find out.
@@ -79,7 +76,13 @@ No input needed at this step. Read the writing style and its examples first: `wr
 7. **Keep the Questions that bear on the test,** including whether a check that couldn't run here passed. List every folder or suite a Question about checks covers, from the repository, not from memory. New behavior a long-term standard says should have a test, and has none that would fail without it, goes in one Fix per pull request, listing each case. Where the standards say that behavior doesn't get a test, it's nothing to raise.
 8. **Keep every Nit that holds.** A Nit is a preference, a standard about how code reads, or anything else that only tidies, such as a misplaced comment. It's never a defect.
 9. **Write the body** as `examples/body.md` shows. It opens with a whiteboard paragraph in the reviewer's own words, from the code it read, never the description's: the problem the person has today, and how this changes it.
-10. **Write each comment** as its example shows, to `review.json` in this session's temporary folder, in the shape GitHub's reviews API takes: `event: COMMENT`, the head as `commit_id`, the body, and each inline comment with `path`, `line` and `side: RIGHT` on a line in the diff, which can be an unchanged line inside a hunk. A finding outside the diff goes on the nearest changed line and names the file and lines it's about. A Question always gets its own thread, on the nearest changed line. So does a finding about the description. Put comments in the order the person meets the changes, then the ones they never see, such as tests and docs.
+10. **Write each comment** as its example shows, to `review.json` in this session's temporary folder, in the shape GitHub's reviews API takes: `event: COMMENT`, the head as `commit_id`, the body, and each inline comment with `path`, `line` and `side: RIGHT` on a line in the diff, which can be an unchanged line inside a hunk. A finding outside the diff goes on the nearest changed line and names the file and lines it's about. A Question always gets its own thread, on the nearest changed line. So does a finding about the description. Put comments in the order the person meets the changes, then the ones they never see, such as tests and docs. Check each comment's `line` against its file's `@@` ranges in `git diff`.
+11. **A fresh read of the review's own suggestions.** Run one agent, as Phase 2 does, with the brief, worktree `-b`, and `review.json` added to the files it may open, and nothing from the reads. It writes `read-suggestions.md`. It applies each suggestion, a remedy a Question names and each Call's option included, as the author would, and checks it against everything it reaches:
+   - **Code:** in every state it can run in, beside the code it copies, and on every way out, the failure of anything it adds included. Code that orders saves is run through every order they can land in. Something that blocks, moves or adds to a screen or a journey is checked against what's there at rest and the steps after it. A suggestion includes a test for each half of a guard, and for a field it adds to a log line, where the line is written.
+   - **Wording:** against every case it covers, the review's other comments, and how a reader would take it. Each word that widens a claim, such as most, every, whatever or such as, has its count or its cases. Wording in a procedure is also followed through a stop and a resume, a conflict, and the way back.
+   - **Both:** against everything that reads what it changes, every caller and shared fixture included. Words for what a library does are read in its source. A Call's option names what it keeps, and every suggestion names each comment, doc, message and test name it makes wrong, found by searching for the old words.
+
+   The reviewer fixes each suggestion in `review.json` or drops it, checking the fix as Phase 2 step 3 says and its line as step 10 does. A dropped suggestion is listed in Phase 4 with the dropped findings.
 
 ## Phase 4 — Process
 
@@ -98,6 +101,8 @@ On a yes, walk it in this order, one message each:
 A Call named wrong is rewritten or dropped, and shown again. A finding brought back is written as Phase 3 says. "Not now" leaves it unposted, removes every worktree this session made, and its ledger row says so; `review PR <number>` starts it again.
 
 On "post it", post it as a comment review, never an approval: `gh api repos/<owner>/<repo>/pulls/<number>/reviews --input <file>`. `local/amendments/posting.md` says how on this machine, such as a reviewer account. Default: the user's own GitHub sign-in. If a post errors, list the pull request's reviews before trying again, since it may have gone through. Remove worktrees `-b` and `-c`. Keep `-a` for Phase 5. Ball: the author.
+
+**If it merged before any review,** post nothing on it. On "post it", the user sends the author the body and comments, rendered from `review.json`, the fixes come as a new pull request, reviewed as any other, and Phase 7 runs at the merge commit.
 
 ## Phase 5 — Re-Review
 
@@ -126,7 +131,7 @@ Once the reviewer thinks it's good to go, tell the user the pull request is read
 On a go:
 
 1. Check it hasn't merged, and the pushed head matches what was checked: `git diff <checked commit> <pushed head>` is empty, or each difference is named and accepted. When the only new commit is a merge of main, compare the pull request's own diff against main instead, before and after, file by file. Any other change goes back through Phase 5.
-2. `local/amendments/approving.md` says whether the reviewer's account approves, at that commit, with a body saying what it covers and doesn't. Default: the user approves it themselves.
+2. `local/amendments/approving.md` says whether the reviewer's account approves, at that commit, with a body saying what it covers and doesn't, every number in it counted at that commit, such as files from `git diff --stat`. Default: the user approves it themselves.
 
 ## Phase 7 — Hand to the Harvest
 
@@ -136,8 +141,8 @@ Once the user gives the go or the no-go, run `sop_harvest.md` straight away, or 
 
 - **The reviewer never edits the code, commits or pushes on the author's behalf.** Its posts are the review, its replies, new threads, resolving threads, and any approval an amendment allows.
 - **Checks only the user can run.** A user can defer a check only they can run ("I'll run the end-to-end tests later") or skip it ("skip it"), and with it the Questions only that check can answer. Neither is a pass, and neither covers a Question the code could answer. Each such thread gets a reply that says it wasn't checked, and when it will be if it's still owed, and is resolved. The approval names it. A Question waiting only on the user doesn't hold back the ready message.
-- **Never remove a worktree another session made,** except this pull request's own once it's harvested.
+- **Never remove a worktree another session made,** except this pull request's own once it's harvested. `local/amendments/worktrees.md` says how worktrees are removed on this machine. Default: `git worktree remove <path>`.
 - **Every write to GitHub in Phases 4 to 6 is made by the session the user is talking to.** A read can be an agent, and writes can't be delegated to one, except to a manager's reviewer.
-- **Where a manager stands in for the user,** running the ticket with the reviewer as its agent, that reviewer runs every phase, keeps the ledger and makes the writes. Every gate but the go is the manager's: it may take the walk in one message, skip a gate, or answer one in advance, and the reviewer's report says which. It's shown every comment and reply in full, since it rules on each. A Question the manager settles itself is resolved, with a reply that says it was the manager's ruling. The go is still the user's own, and the manager sends the approval on it. The harvest runs when the manager says the pull request has merged, and a change to a long-term standard waits for its word.
+- **Where a manager stands in for the user,** running the ticket with the reviewer as its agent, that reviewer runs every phase, keeps the ledger and makes the writes. Every gate but the go is the manager's: it may take the walk in one message, skip a gate, or answer one in advance, and the reviewer's report says which. It's shown every comment and reply in full, since it rules on each: in a file it can open, rendered from `review.json`, with a line per comment in the message in place of Phase 4 step 2's titles. When it says to post nothing new, every post waits, a correction to the review's own suggestion included. A Question the manager settles itself is resolved, with a reply that says it was the manager's ruling. The go is still the user's own, and the manager sends the approval on it. The harvest runs when the manager says the pull request has merged, and a change to a long-term standard waits for its word.
 
 The output of this procedure is a review, and its examples are `writing-styles/review-comments/examples/`.
