@@ -1,7 +1,7 @@
 # SOP — Review a Pull Request
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-13
+**Updated:** 2026-12-15
 **Purpose:** Review a pull request with three independent reads, walk the user through it until they can put their name on it, post it, and see it through to their final approval. What the user sees is `docs/cpf_reviewing-a-pr.md`.
 
 ---
@@ -77,10 +77,10 @@ No input needed at this step. Read the writing style and its examples first: `wr
 8. **Keep every Nit that holds.** A Nit is a preference, a standard about how code reads, or anything else that only tidies, such as a misplaced comment. It's never a defect.
 9. **Write the body** as `examples/body.md` shows. It opens with a whiteboard paragraph in the reviewer's own words, from the code it read, never the description's: the problem the person has today, and how this changes it.
 10. **Write each comment** as its example shows, to `review.json` in this session's temporary folder, in the shape GitHub's reviews API takes: `event: COMMENT`, the head as `commit_id`, the body, and each inline comment with `path`, `line` and `side: RIGHT` on a line in the diff, which can be an unchanged line inside a hunk. A finding outside the diff goes on the nearest changed line and names the file and lines it's about. A Question always gets its own thread, on the nearest changed line. So does a finding about the description. Put comments in the order the person meets the changes, then the ones they never see, such as tests and docs. Check each comment's `line` against its file's `@@` ranges in `git diff`.
-11. **A fresh read of the review's own suggestions.** Run one agent, as Phase 2 does, with the brief, worktree `-b`, and `review.json` added to the files it may open, and nothing from the reads. It writes `read-suggestions.md`. It applies each suggestion, a remedy a Question names and each Call's option included, as the author would, and checks it against everything it reaches:
+11. **A fresh read of the review's own suggestions.** Run one agent, as Phase 2 does, with the brief, worktree `-b`, and `review.json` added to the files it may open, and nothing from the reads. It writes `read-suggestions.md`. It applies each suggestion, a remedy a Question names or points to and each Call's option included, as the author would, and checks it against everything it reaches:
    - **Code:** in every state it can run in, beside the code it copies, and on every way out, the failure of anything it adds included. Code that orders saves is run through every order they can land in. Something that blocks, moves or adds to a screen or a journey is checked against what's there at rest and the steps after it. A suggestion includes a test for each half of a guard, and for a field it adds to a log line, where the line is written.
    - **Wording:** against every case it covers, the review's other comments, and how a reader would take it. Each word that widens a claim, such as most, every, whatever or such as, has its count or its cases. Wording in a procedure is also followed through a stop and a resume, a conflict, and the way back.
-   - **Both:** against everything that reads what it changes, every caller and shared fixture included. Words for what a library does are read in its source. A Call's option names what it keeps, and every suggestion names each comment, doc, message and test name it makes wrong, found by searching for the old words.
+   - **Both:** against everything that reads what it changes, every caller, count and shared fixture included. Words for what a library does are read in its source. A Call's option names what it keeps. Every suggestion names what has to change with it: each comment, doc, message and test name it makes wrong, found by searching for the old words, each line of the pull request's description it makes wrong, and the tests and coverage entries the repository asks for when behavior is added.
 
    The reviewer fixes each suggestion in `review.json` or drops it, checking the fix as Phase 2 step 3 says and its line as step 10 does. A dropped suggestion is listed in Phase 4 with the dropped findings.
 

@@ -1,7 +1,7 @@
 # Core Product Flow — A Pull Request Handed Over to a Final Approval
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-11
+**Updated:** 2026-12-15
 **Context:** Starts when the user hands the reviewer a pull request. Ends when the user gives the go or the no-go, and the pull request moves on to its harvest.
 
 ## Summary
@@ -111,7 +111,7 @@ The number of reads that found a Fix or Call doesn't decide whether it goes out.
 
 **Step 6: One review written, every Call left to the author.** It follows `writing-styles/review-comments/`: a body that opens with a whiteboard paragraph in the reviewer's own words, from the code it read, never the description's, and one comment per finding. A Question always gets its own thread, on the nearest changed line. So does a finding about the description. Comments go in the order the person meets the changes, then the ones they never see, such as tests and docs, and each goes on a line inside the diff's hunks.
 
-Then a fresh read, which saw none of the reads, applies each of the review's own suggestions as the author would, a remedy a Question names and a Call's options included, and checks it against everything it reaches: every state, the failure of anything it adds, everything that reads what it changes, a library's own source, each word that widens a claim, and every other line that says the old thing. The author may apply a suggestion on trust, so a wrong one costs more than a wrong finding. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, such as "The reviewer's recommendation, not decided by Sam."
+Then a fresh read, which saw none of the reads, applies each of the review's own suggestions as the author would, a remedy a Question names or points to and a Call's options included, and checks it against everything it reaches: every state, the failure of anything it adds, everything that reads what it changes, a library's own source, each word that widens a claim, every other line that says the old thing, the pull request's description included, and the tests and coverage entries the repository asks for when behavior is added. The author may apply a suggestion on trust, so a wrong one costs more than a wrong finding. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, such as "The reviewer's recommendation, not decided by Sam."
 
 ---
 
