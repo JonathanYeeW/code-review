@@ -1,7 +1,7 @@
 # Core Product Flow — A Pull Request Handed Over to a Final Approval
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-15
+**Updated:** 2026-12-16
 **Context:** Starts when the user hands the reviewer a pull request. Ends when the user gives the go or the no-go, and the pull request moves on to its harvest.
 
 ## Summary
@@ -111,7 +111,7 @@ The number of reads that found a Fix or Call doesn't decide whether it goes out.
 
 **Step 6: One review written, every Call left to the author.** It follows `writing-styles/review-comments/`: a body that opens with a whiteboard paragraph in the reviewer's own words, from the code it read, never the description's, and one comment per finding. A Question always gets its own thread, on the nearest changed line. So does a finding about the description. Comments go in the order the person meets the changes, then the ones they never see, such as tests and docs, and each goes on a line inside the diff's hunks.
 
-Then a fresh read, which saw none of the reads, applies each of the review's own suggestions as the author would, a remedy a Question names or points to and a Call's options included, and checks it against everything it reaches: every state, the failure of anything it adds, everything that reads what it changes, a library's own source, each word that widens a claim, every other line that says the old thing, the pull request's description included, and the tests and coverage entries the repository asks for when behavior is added. The author may apply a suggestion on trust, so a wrong one costs more than a wrong finding. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, such as "The reviewer's recommendation, not decided by Sam."
+Then a fresh read, which saw none of the reads, checks every statement in the body. It applies each of the review's own suggestions as the author would, a remedy a Question names or points to and a Call's options included, and checks it against everything it reaches: every state, every case of what it describes, the finished text it lands in with the review's other suggestions applied, the steps after it, the failure of anything it adds, everything that reads what it changes, a library's own source, each word that widens a claim, every other line that says the old thing, the pull request's description included, and the tests and coverage entries the repository asks for when behavior is added. The author may apply a suggestion on trust, so a wrong one costs more than a wrong finding. When several comments that go out change one paragraph, the first gives the whole finished paragraph. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, such as "The reviewer's recommendation, not decided by Sam."
 
 ---
 
@@ -148,6 +148,7 @@ The author owns the code. The reviewer owns its review, and never edits the code
 
 - A change that doesn't match its comment gets a reply, and stays open. A new defect or Nit gets a new thread.
 - When a change rests on a false claim of the review's, or the review's own suggestion has a defect, it's corrected on its thread.
+- Every suggestion or correction drafted here gets step 6's fresh read before the user sees it.
 - A Call answered before it's posted goes out with its answer, naming who decided, and is resolved. A Fix already made isn't posted, and the gate's message names it in a line.
 
 The user can defer a check only they can run ("I'll run the end-to-end tests later") or skip it ("skip it"), and with it the Questions only that check can answer. Neither is a pass, and neither covers a Question the code could answer. Each such thread gets a reply that says it wasn't checked, and when it will be if it's still owed, and is resolved. The approval names it. A Question waiting only on the user doesn't hold back the ready message.
