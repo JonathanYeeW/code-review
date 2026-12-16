@@ -1,7 +1,7 @@
 # Core Product Flow — Fresh Install to a Seasoned Reviewer
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-11
+**Updated:** 2026-12-16
 **Context:** Starts when the user puts the plugin somewhere their LLM can read it. Ends when the user's corrections have become rare.
 
 ## Summary
@@ -79,13 +79,13 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 - A claim that doesn't hold against the code is dropped, because a wrong comment costs the user a read.
 - Each comment is a Call, a Fix, a Nit or a Question, written the way `writing-styles/review-comments/` shows.
 - Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's.
-- A fresh read tries each of the review's own suggestions as the author would, since an author may apply one on trust.
+- A fresh read checks every statement in the body, and tries each of the review's own suggestions as the author would, where it lands and with the others applied, since an author may apply one on trust.
 
 **Step 9: The user processes it: what it does, then the Calls.** The user confirms they understand what the pull request does, then that each Call is real and correct. They don't decide the Calls.
 
 **Step 10: "Calls are right, post it."** Nothing is posted without the user's word, or the word of a manager standing in for them. An amendment says how posting works on this machine. The reviewer never messages another session, so the user tells the author.
 
-**Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push and follows each fix everywhere it reaches, every reply is checked as a claim, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
+**Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push and follows each fix everywhere it reaches, every reply is checked as a claim, any suggestion or correction the reviewer drafts gets a fresh read of its own, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
 
 **Step 12: The reviewer says it's ready, and the user gives the go or the no-go.** The reviewer names anything an approval would leave out, and any new promise nobody has run. Nothing merges on the reviewer's word alone.
 

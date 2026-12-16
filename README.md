@@ -1,6 +1,6 @@
 # Code Review
 
-**Version:** 3.4.0. Upgrading an install from 2.x: [`migrations/sop_migrate-2-to-3.md`](migrations/sop_migrate-2-to-3.md).
+**Version:** 3.5.0. Upgrading an install from 2.x: [`migrations/sop_migrate-2-to-3.md`](migrations/sop_migrate-2-to-3.md).
 
 ## What Is Code Review?
 
