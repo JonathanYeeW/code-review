@@ -1,7 +1,7 @@
 # Core Product Flow — A Pull Request Handed Over to a Final Approval
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-17
+**Updated:** 2026-12-18
 **Context:** Starts when the user hands the reviewer a pull request. Ends when the user gives the go or the no-go, and the pull request moves on to its harvest.
 
 ## Summary
@@ -77,11 +77,12 @@ The reviewer works alone, and changes nothing that anyone else can see.
 
 **Step 3: Three independent reads.** Each read has its own copy of the code, from a fresh clone when there's no checkout to use, and sees nothing of the others' work, because separate reads find different things. The reviewer runs the whole suite once while they work, noting the runtime's version, and the reads don't see its results. Each read runs whatever its own trials need and reads the diff in the order the code runs, checking that every claim in the description holds, its Terms included. A read opens every doc the brief names, in full, and lists any it didn't.
 
-Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does, including right after the merge, before anything it calls is built. When a pull request changes only documents of another kind, the three sides are the facts, each held to the code, the settings or the other documents it describes, the person following the document, and how a change to it lands and who relies on it.
+Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does, including right after the merge, before anything it calls is built. When a pull request changes only documents of another kind, the three sides are the facts, each held to the code, the settings, the live thing or the other documents it describes, the person following the document, and how a change to it lands and who relies on it.
 
 **Step 4: Every claim checked before it's written down.** A wrong comment costs the user a read, and it can be applied by someone who trusts it.
 
 - A claim about what the product does, the description's included, is traced from where the person starts, not from the line it sits on, through to what decides it. A test is followed to its last step, and a library through the app that hosts it and each platform's own part. A claim that two things give the same result is tried where they could differ.
+- A claim about what someone sees or hears is checked in the running thing, such as a live page opened in a browser, not worked out from its code. When any claim can only be tried in a stand-in, such as a rehearsal script or saved markup, what the stand-in supplies that the real thing wouldn't is checked and said. What can't be opened or stood in for is a Question.
 - A claim that code can change safely, and any code or command a finding recommends, is tried in the read's copy, then undone. One that fails is fixed or dropped.
 - What can't be checked here, such as an end-to-end test that needs the user's device, becomes a Question, or is named for the user.
 
@@ -93,7 +94,7 @@ This phase decides how long the review is. Reads find everything they can, and t
 
 **Step 5: Each finding is held to one test.** The orchestrator first reads the diff against each doc that a read skipped, unless another read opened it in full. Then each finding's kind is set:
 
-- A finding that contradicts a recorded decision is a Call that names the decision, never a Fix. Where the code is right and the recorded decision is worded too narrowly, the Call recommends rewording the decision.
+- A finding that contradicts a recorded decision is a Call that names the decision, never a Fix. When the decision was made with this case in view and its reason still holds, the finding is dropped instead. A note that something was found and left alone isn't a decision. Where the code is right and the recorded decision is worded too narrowly, the Call recommends rewording the decision.
 - A finding the code answers, but someone has to accept, such as a cost the change leaves behind, is a Call. Naming the cost meets the test. A Question is only something the reviewer couldn't find out.
 - Anything held only in short-term memory is a Nit or a Question, never a Fix or a Call.
 
@@ -131,6 +132,7 @@ The user's name goes on the review, so they understand it before it's posted. Th
 
 - A Call already answered goes out with its answer, naming who decided. Its thread resolves once the code and the description match the answer, and stays open if a manager says the user will rule on it.
 - A Fix already made is checked at the new head, which the review then names, and isn't posted. The gate's message and the approval say what was corrected.
+- A pull request whose purpose changes before the post is read again in full by one fresh read, from a brief rewritten with the new decisions and without the first draft. The review is then written and checked again as a new one, and a Call already answered that still applies goes out with its answer.
 
 ---
 
@@ -156,7 +158,7 @@ The author owns the code. The reviewer owns its review, and never edits the code
 
 The user can defer a check only they can run ("I'll run the end-to-end tests later") or skip it ("skip it"), and with it the Questions only that check can answer. Neither is a pass, and neither covers a Question the code could answer. Each such thread gets a reply that says it wasn't checked, and when it will be if it's still owed, and is resolved. The approval names it. A Question waiting only on the user doesn't hold back the ready message.
 
-**From the second re-review on,** a new finding opens a thread only if someone would lose work or data, be stopped, be told something false, or be exposed to a security problem, after no more than one failure. Anything else new is named in the gate's message. If it's a defect, the approval names it too, as one that doesn't hold the approval. A defect in the review's own suggestion still goes on its thread, which resolves if it's below this bar. The user can have any of the rest posted.
+**From the second re-review on,** a new finding opens a thread only if someone would lose work or data, be stopped, be told something false, or be exposed to a security problem, after no more than one failure. Work the push adds that no round has reviewed, such as a second procedure, is held to the first review's test instead: its Fixes, Calls and Questions open threads, and its Nits go in the gate's message. Anything else new is named in the gate's message. If it's a defect, the approval names it too, as one that doesn't hold the approval. A defect in the review's own suggestion still goes on its thread, which resolves if it's below this bar. The user can have any of the rest posted.
 
 **Step 14: The user reads the re-review and says to post it.** One message, ready when the user comes back: the whiteboard paragraph, what the pull request does now where it changed, how each Call landed and whether the code does what the author decided, any new Calls, anything waiting on the user's word, each new Fix or Nit in a line, with what it would prevent and whether it holds the approval, the count of threads resolved, and a line for each thread left open. The loop runs until every thread is resolved or left open on the user's word.
 
@@ -186,6 +188,7 @@ Once the user has decided, the harvest in `cpf_harvesting.md` runs.
 | The author applied the review's suggestion, and it was wrong | Step 6 | The suggestion was checked alone, not against everything it reaches |
 | A Question was never closed | Step 6 | It went in the body, where it has no thread |
 | A changed file, or a copy of what changed, was never read | Step 2 | The brief gave it to no read |
+| A comment said how a screen looks, and it doesn't look that way | Step 4 | It was read from the code or a stand-in, not the running thing |
 | A false claim in the description went through | Step 4 | The reads stopped at the first place that agreed with it |
 | A bug showed only when two things happened at once | Step 3 | The read from the screen tried one thing at a time |
 | A standard went unchecked | Step 3 or 5 | Every read skipped it, and nobody read the diff against it |
