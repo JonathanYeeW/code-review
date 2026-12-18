@@ -12,3 +12,9 @@
 **The reviewer's recommendation, not decided by Sam: A.** Receipt lists the same rows, so a second caller is likely. Yours to decide.
 
 **How I checked:** made both changes in a worktree. Typecheck and all 640 tests pass either way. Then undone.
+
+---
+
+The same Call, answered before the review was posted. Only this paragraph differs:
+
+**Decided: B, by the ticket's manager, not by Sam.** Receipt is being redesigned, so a second caller isn't certain yet. The reviewer had recommended A, since Receipt lists the same rows.
