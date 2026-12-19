@@ -1,7 +1,7 @@
 # Core Product Flow — Merged Changes to Up-to-Date Product Docs
 
 **Created:** 2026-11-24
-**Updated:** 2026-12-11
+**Updated:** 2026-12-19
 **Context:** Starts when the user says `update the wiki`. Ends when the product's docs are committed where they live, and pushed on `push the wiki`.
 
 ## Summary
@@ -68,7 +68,7 @@ PHASE 4: PUSH (on the user's word)
 
 **Step 6: A commit where the docs live, and a ledger row.** Docs in a repository are committed on a branch, and get a Waiting to push row in `local/ledger.md`. Any Docs behind row the update now covers comes off. Docs kept in `local/` are committed there. Docs with no git, such as a hosted wiki, are written in place.
 
-**Step 7: One message, and any questions.** What changed in a line each, the branch, and each question. The user answers each in a sentence, and nothing else waits on it.
+**Step 7: One message, and any questions.** What changed in a line each, the branch, and each question, including every unanswered one a harvest left under System questions in `local/ledger.md`. The user answers each in a sentence, and nothing else waits on it. A System question leaves the ledger once it's answered, except one answered with an exception for another product, which keeps its answer until that product's update writes it.
 
 ---
 
