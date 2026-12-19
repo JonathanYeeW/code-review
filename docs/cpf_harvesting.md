@@ -1,7 +1,7 @@
 # Core Product Flow — A Decided Pull Request to a Short Note
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-11
+**Updated:** 2026-12-19
 **Context:** Starts when the user gives the go or the no-go on a pull request. Ends when the user has a short note saying what changed, with nothing to answer.
 
 ## Summary
@@ -55,7 +55,7 @@ The reviewer works out what changed in what it knows, without asking. The one ex
 
 The reviewer makes the changes itself, and the history in `local/` is what keeps them reversible.
 
-**Step 4: Short-term and long-term standards are updated.** A promotion is written as a rule in the long-term folder, its README index is updated, and the short-term entry is removed. An entry seen once that hasn't been seen again in about 20 harvested pull requests drops off. One seen more than once stays until it's promoted or marked no. One marked no stays, so it isn't proposed again. A source the user doesn't control, and the system knowledge, are never changed: a lesson about how a system is built goes in the note.
+**Step 4: Short-term and long-term standards are updated.** A promotion is written as a rule in the long-term folder, its README index is updated, and the short-term entry is removed. An entry seen once that hasn't been seen again in about 20 harvested pull requests drops off. One seen more than once stays until it's promoted or marked no. One marked no stays, so it isn't proposed again. A source the user doesn't control, and the system knowledge, are never changed. A lesson about how a system is built goes under System questions in `local/ledger.md`, with the words it would become, and the user is asked at the next `update the wiki`.
 
 **Step 5: A Docs behind row, for the product's docs.** A pull request usually carries its own docs. The row says its product's other docs haven't been checked against it: the pull request, its product, whether it has merged, and which docs it changed. The harvest never runs `update the wiki`, which is its own run on the user's word. A repository whose docs land with each change, and name no synced commit, gets no Docs behind row. `review status` says how many pull requests have merged since the last check, and when that was.
 
@@ -65,7 +65,7 @@ The reviewer makes the changes itself, and the history in `local/` is what keeps
 
 ## Phase 3: Tell
 
-**Step 7: The user gets a short note.** What changed in the standards, or that nothing did, any rule promoted, in a line, any Docs behind row added, any comment whose claim proved false or fell short, and any plugin suggestion. It leaves out the reasoning and asks nothing. Git is the undo, and the user can say to take a promotion back.
+**Step 7: The user gets a short note.** What changed in the standards, or that nothing did, any rule promoted, in a line, any Docs behind row added, any comment whose claim proved false or fell short, and any plugin suggestion or System question. It leaves out the reasoning and asks nothing. Git is the undo, and the user can say to take a promotion back.
 
 A note might read:
 
@@ -75,6 +75,7 @@ Coding standards: 1 updated in short-term, 1 promoted: "a helper with one caller
 Product docs: Docs behind row added; it merged and changed wiki_orders.md
 Nothing removed
 Plugin suggestion: a re-review should grep every copy of a reason it disproves
+System question: when the kiosk shows the full-screen error
 ```
 
 ---
@@ -89,3 +90,4 @@ Plugin suggestion: a re-review should grep every copy of a reason it disproves
 | The user is reading long reports | Step 7 | The note carried the reasoning, not just what changed |
 | A wrong change can't be found or undone | Step 6 | It was made without a commit |
 | The plugin changed after a harvest | Step 6 | A lesson went into the plugin instead of Plugin suggestions |
+| A standard known to be out of date stayed that way | Step 4 | The lesson went under Plugin suggestions, where nobody asks the user about it |

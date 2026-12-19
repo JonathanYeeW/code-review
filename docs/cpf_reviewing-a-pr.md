@@ -1,7 +1,7 @@
 # Core Product Flow — A Pull Request Handed Over to a Final Approval
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-18
+**Updated:** 2026-12-19
 **Context:** Starts when the user hands the reviewer a pull request. Ends when the user gives the go or the no-go, and the pull request moves on to its harvest.
 
 ## Summary
@@ -71,9 +71,9 @@ The reviewer works alone, and changes nothing that anyone else can see.
 
 **Step 2: The reviewer loads what it knows, and writes a brief.** It starts from what's changing and works outward, using each README as an index and opening only what it needs.
 
-- **What's changing:** the pull request and its ticket, since a recorded decision is a product call already made.
+- **What's changing:** the pull request and its ticket, since a recorded decision is a product call already made. The plan's lines are compared with the decisions, and any that differ are named in the brief.
 - **What's known:** the product's docs, the coding standards and the system knowledge for the areas the pull request touches, and any References row that covers this repository. The reviewer reads the short-term standards in full, and the brief carries the ones that bear on this change.
-- **The brief** names the ticket and where its decisions are written, each document opened and each skipped, with why, and any check left out because it can't read the change. For every changed file it names a read that opens it in full, and the same for what the change rests on outside the diff: the ticket's plan, the output of a run the pull request records, and anything that draws or copies what changed, such as a design lab. It also gives the reads a folder with no spaces in its path for anything they run, and never sends them into the user's checkout, even to read. It names the only files in the review's folder a read may open, by full path, each checked to exist. Every read starts from it, the user sees it at step 9, and each re-review adds the decisions made since.
+- **The brief** names the ticket and where its decisions are written, each document opened and each skipped, with why, and any check left out because it can't read the change. A folder is skipped only once a search finds nothing in it about the change's subject. For every changed file it names a read that opens it in full, and the same for what the change rests on outside the diff: the ticket's plan, the output of a run the pull request records, and anything that draws or copies what changed, such as a design lab. It also gives the reads a folder with no spaces in its path for anything they run, and never sends them into the user's checkout, even to read. It names the only files in the review's folder a read may open, by full path, each opened to see that it isn't empty, at every re-review too. Every read starts from it, the user sees it at step 9, and each re-review adds the decisions made since.
 
 **Step 3: Three independent reads.** Each read has its own copy of the code, from a fresh clone when there's no checkout to use, and sees nothing of the others' work, because separate reads find different things. The reviewer runs the whole suite once while they work, noting the runtime's version, and the reads don't see its results. Each read runs whatever its own trials need and reads the diff in the order the code runs, checking that every claim in the description holds, its Terms included. A read opens every doc the brief names, in full, and lists any it didn't.
 
@@ -108,11 +108,11 @@ Then it goes out only if its claim still holds when checked again, and one of th
 - It would lead the next person to change this code into a bug. A name that could be better isn't enough.
 
 
-The number of reads that found a Fix or Call doesn't decide whether it goes out. Everything else is dropped, with three exceptions: every Nit that holds, a Question that bears on the test, and one Fix listing the tests a standard says new behavior should have. Dropped findings, and problems this change didn't cause, are listed for the user at step 9.
+The number of reads that found a Fix or Call doesn't decide whether it goes out. Everything else is dropped, with three exceptions: every Nit that holds, a Question that bears on the test, and one Fix listing the tests a standard says new behavior should have. Dropped findings, and problems this change didn't cause, are listed for the user at step 9. So is a line in the system knowledge that the change shows is wrong or out of date, which isn't the author's to answer and is left for the harvest.
 
 **Step 6: One review written, every Call left to the author.** It follows `writing-styles/review-comments/`: a body that opens with a whiteboard paragraph in the reviewer's own words, from the code it read, never the description's, and one comment per finding. The body says something hasn't happened, or isn't anywhere, only if someone looked. A Question always gets its own thread, on the nearest changed line. So does a finding about the description. Comments go in the order the person meets the changes, then the ones they never see, such as tests and docs, and each goes on a line inside the diff's hunks.
 
-Then a fresh read, which saw none of the reads, checks every statement in the body. It applies each of the review's own suggestions as the author would, a remedy a Question names or points to and a Call's options included, and checks it against everything it reaches: every state, what the thing it changes already did, every case of what it describes, the finished text it lands in with the review's other suggestions applied, the steps after it, to what they print and leave behind, the failure of anything it adds, everything that reads what it changes, a library's own source, each word that widens a claim, every other line that says the old thing, the pull request's description included, and the tests and coverage entries the repository asks for when behavior is added. The author may apply a suggestion on trust, so a wrong one costs more than a wrong finding. When several comments that go out change one paragraph, the first gives the whole finished paragraph. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, such as "The reviewer's recommendation, not decided by Sam."
+Then a fresh read, which saw none of the reads, checks every statement in the body. It applies each of the review's own suggestions as the author would, a remedy a Question names or points to and a Call's options included, and checks it against everything it reaches: every state (a blank setting, a flag left from earlier, and an older check beside it taken out), whatever does the same job beside it, what the thing it changes already did, every case of what it describes, the finished text it lands in with the review's other suggestions applied, the steps after it, to what they print and leave behind, the failure of anything it adds, everything that reads what it changes, a library's own source, each word that widens a claim, every other line that says the old thing, the pull request's description included, and the tests and coverage entries the repository asks for when behavior is added. The author may apply a suggestion on trust, so a wrong one costs more than a wrong finding. When several comments that go out change one paragraph, the first gives the whole finished paragraph. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, such as "The reviewer's recommendation, not decided by Sam."
 
 ---
 
@@ -142,7 +142,7 @@ The author owns the code. The reviewer owns its review, and never edits the code
 
 **Step 11: The author pushes, and the user says re-review.** The author applies the Fixes and Nits, decides each Call and replies to the Questions. The user says `re-review <pull request>`.
 
-**Step 12: The push is checked like a new diff.** A response commit can be wrong in the same ways the first one was. The reviewer runs the checks, then one fresh read covers what changed and every reply, from the brief, without seeing the earlier review. It has its own copy of the code, so what it tries can't disturb the checks. It follows each fix everywhere it reaches: every place a changed component shows, both ends of a gesture, every way out of a state the fix adds, and the tests that drive it. The earlier drafts aren't among the files it may open. A push that only applies the review's own suggestions word for word is read by the reviewer instead, and the message says so. So are any words the author added beside it in the description alone. Any other push gets the fresh read, however small: an addition, a test, or the author's own wording.
+**Step 12: The push is checked like a new diff.** A response commit can be wrong in the same ways the first one was. The reviewer runs the checks, then one fresh read covers what changed and every reply, from the brief, without seeing the earlier review. It has its own copy of the code, so what it tries can't disturb the checks. It follows each fix everywhere it reaches: every place a changed component shows, both ends of a gesture, every way out of a state the fix adds, and the tests that drive it. The earlier drafts aren't among the files it may open. A push that only applies the review's own suggestions word for word is read by the reviewer instead, who applies them to the last checked head and compares the files, and the message says so. So are any words the author added beside it in the description alone. Any other push gets the fresh read, however small: an addition, a test, or the author's own wording. Only the user, or a manager standing in for them, can ask for a shorter check. The message and the approval then say what it left out, and the commit the full checks last ran at.
 
 - Every reply is a claim, and each place it says changed is opened.
 - A reason disproved anywhere is searched for in every copy, docs and descriptions included.
@@ -154,7 +154,7 @@ The author owns the code. The reviewer owns its review, and never edits the code
 - A change that doesn't match its comment gets a reply, and stays open. A new defect or Nit gets a new thread.
 - When a change rests on a false claim of the review's, or the review's own suggestion has a defect, it's corrected on its thread.
 - Every suggestion or correction drafted here gets step 6's fresh read before the user sees it.
-- A Call answered or a Fix made before it's posted is handled as step 10 says, and the gate's message names the Fix in a line.
+- A Call answered or a Fix made before it's posted is handled as step 10 says.
 
 The user can defer a check only they can run ("I'll run the end-to-end tests later") or skip it ("skip it"), and with it the Questions only that check can answer. Neither is a pass, and neither covers a Question the code could answer. Each such thread gets a reply that says it wasn't checked, and when it will be if it's still owed, and is resolved. The approval names it. A Question waiting only on the user doesn't hold back the ready message.
 
@@ -170,7 +170,7 @@ The user can defer a check only they can run ("I'll run the end-to-end tests lat
 
 - On a public repository, everything the merge publishes is searched for private names before the user is asked, and again after any later push. A name it finds goes to the user first, who decides what to do about it.
 - The whole description is read against the commit and what's live now before the user is asked, and again if main is merged in later. One that's no longer true goes back to the author first, with no new thread.
-- The commit on GitHub is compared with what was checked before anything is approved. When the only new commit is a merge of main, compare the pull request's own diff against main instead, before and after, file by file. Any other change goes back through Phase 4. The user approves it themselves, unless an amendment lets the reviewer's account approve on their word. Every number in the approval is counted at that commit.
+- The commit on GitHub is compared with what was checked before anything is approved. When the only new commit is a merge of main, compare the pull request's own diff against main instead, before and after, file by file. Any other change goes back through Phase 4. The user approves it themselves, unless an amendment lets the reviewer's account approve on their word. Every number in the approval is counted at that commit. The approval never says when to merge, and each line about a step still owed is checked again on the go, by whoever sends it, since it may be done by then.
 - If the author merged first, nothing is approved. The reviewer checks what merged and says what it leaves out.
 
 Once the user has decided, the harvest in `cpf_harvesting.md` runs.
@@ -186,8 +186,10 @@ Once the user has decided, the harvest in `cpf_harvesting.md` runs.
 | A comment fought a decision already made | Step 2 or 5 | The ticket's decisions weren't read, or the finding went out as a Fix |
 | The author's reply said Sam picked an option on a Call Sam never decided | Step 6 | The recommendation wasn't labeled as the reviewer's, not decided by Sam |
 | The author applied the review's suggestion, and it was wrong | Step 6 | The suggestion was checked alone, not against everything it reaches |
+| The same problem was still there on the next screen | Step 6 | The suggestion wasn't tried on what does the same job beside it |
 | A Question was never closed | Step 6 | It went in the body, where it has no thread |
 | A changed file, or a copy of what changed, was never read | Step 2 | The brief gave it to no read |
+| A document the change made wrong was skipped | Step 2 | Its folder was skipped on a guess, not a search |
 | A comment said how a screen looks, and it doesn't look that way | Step 4 | It was read from the code or a stand-in, not the running thing |
 | A false claim in the description went through | Step 4 | The reads stopped at the first place that agreed with it |
 | A bug showed only when two things happened at once | Step 3 | The read from the screen tried one thing at a time |
@@ -205,4 +207,5 @@ Once the user has decided, the harvest in `cpf_harvesting.md` runs.
 | The merged description says something that stopped being true | Step 15 | It wasn't read again after the last push, publish or deploy |
 | The docs promised something nobody had tried | Step 15 | The reviewer didn't say it was only traced |
 | The approval covers code nobody checked | Step 15 | The commit on GitHub wasn't compared with what was checked |
+| The approval says something is still owed, and it's done | Step 15 | It was drafted before the go and not read again |
 | The user asked whether their docs were read | Step 2 or 9 | The brief didn't say what was opened and skipped |

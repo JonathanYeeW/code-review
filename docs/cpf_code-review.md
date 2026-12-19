@@ -1,7 +1,7 @@
 # Core Product Flow — Fresh Install to a Seasoned Reviewer
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-18
+**Updated:** 2026-12-19
 **Context:** Starts when the user puts the plugin somewhere their LLM can read it. Ends when the user's corrections have become rare.
 
 ## Summary
@@ -46,7 +46,7 @@ PHASE 3: HARVEST (the reviewer, on its own)
        → back to step 6 on the next pull request
 ```
 
-**Every stop ends with a ball line,** saying who has the ball and what for, and `local/ledger.md` keeps every open review and every docs change waiting to push. `review status` reads it back.
+**Every stop ends with a ball line,** saying who has the ball and what for, and `local/ledger.md` keeps every open review, every docs change waiting to push, and every question about the system knowledge. `review status` reads it back.
 
 ---
 
@@ -79,15 +79,15 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 - Each claim is followed to what decides it, and what someone sees is checked in the running thing. One that doesn't hold against the code is dropped, because a wrong comment costs the user a read.
 - Each comment is a Call, a Fix, a Nit or a Question, written the way `writing-styles/review-comments/` shows.
 - Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's.
-- A fresh read checks every statement in the body, and tries each of the review's own suggestions as the author would, where it lands and with the others applied, since an author may apply one on trust.
+- A fresh read checks every statement in the body, and tries each of the review's own suggestions as the author would, where it lands and with the others applied, and on whatever does the same job beside it, since an author may apply one on trust.
 
 **Step 9: The user processes it: what it does, then the Calls.** The user confirms they understand what the pull request does, then that each Call is real and correct. They don't decide the Calls.
 
 **Step 10: "Calls are right, post it."** Nothing is posted without the user's word, or the word of a manager standing in for them. An amendment says how posting works on this machine. The reviewer never messages another session, so the user tells the author.
 
-**Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push and follows each fix everywhere it reaches, work nobody has reviewed yet is held to the first review's test, every reply is checked as a claim, any suggestion or correction the reviewer drafts gets a fresh read of its own, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
+**Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push and follows each fix everywhere it reaches, unless the push only applies the review's suggestions word for word, or the user, or a manager standing in for them, asks for a shorter check. Work nobody has reviewed yet is held to the first review's test, every reply is checked as a claim, any suggestion or correction the reviewer drafts gets a fresh read of its own, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
 
-**Step 12: The reviewer says it's ready, and the user gives the go or the no-go.** The reviewer reads the description again, and on a public repository searches everything the merge publishes for private names. It names anything an approval would leave out, and any new promise nobody has run. Nothing merges on the reviewer's word alone.
+**Step 12: The reviewer says it's ready, and the user gives the go or the no-go.** The reviewer reads the description again, and on a public repository searches everything the merge publishes for private names. It names anything an approval would leave out, and any new promise nobody has run. Any line in the approval about a step still owed is checked again on the go. Nothing merges on the reviewer's word alone.
 
 ---
 
@@ -99,7 +99,7 @@ The reviewer turns what happened into what the next review knows. It runs on its
 
 **Step 14: The reviewer updates its standards, promoting what keeps coming back.** A correction that has come back two or three times, by judgment rather than a count, becomes a long-term rule, with no question to the user. Entries that never came back drop off. Every change is a commit in `local/`, so git is the undo.
 
-**Step 15: A note of which product docs are still to be checked.** A pull request usually carries its own docs. The harvest adds a Docs behind row for the rest, and the user says `update the wiki` when they want them checked. `review status` says how many pull requests have merged since the last check, and when that was.
+**Step 15: A note of which product docs are still to be checked.** A pull request usually carries its own docs. The harvest adds a Docs behind row for the rest, and the user says `update the wiki` when they want them checked. That's also when the user is asked about any line in the system knowledge a review showed was out of date. `review status` says how many pull requests have merged since the last check, and when that was.
 
 **Step 16: The user gets a short note.** It says what changed, or that nothing did, and leaves out the thinking behind it.
 

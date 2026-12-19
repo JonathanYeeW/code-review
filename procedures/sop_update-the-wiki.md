@@ -1,7 +1,7 @@
 # SOP — Update the Wiki
 
 **Created:** 2026-11-24
-**Updated:** 2026-12-11
+**Updated:** 2026-12-19
 **Purpose:** Bring a product's docs up to date with everything merged since they were last synced, reviewed or not, checked against the code, and committed where the docs live. What the user sees is `docs/cpf_updating-the-wiki.md`.
 
 ---
@@ -48,11 +48,11 @@ No input needed at this step.
    - In a git repository: on the branch, with a `docs:` message naming what merged. Add or update its row under Waiting to push in `local/ledger.md`.
    - In `local/`: commit `local/` with a message starting `wiki`.
 4. Remove each note it settled from the product's notes, and the file once it's empty.
-5. Send one message: what changed in a line each, the branch, and each question.
+5. Send one message: what changed in a line each, the branch, and each question, including every unanswered one under System questions in `local/ledger.md`.
 
 > ⏸️ **GATE → User, only if there's a question.** Answer each in a sentence. Nothing else waits on this.
 
-An answer that changes the docs is written, committed, and reported in a line. One that changes `local/system/` is written there too, as the user says.
+An answer that changes the docs is written, committed, and reported in a line. One that changes `local/system/` is written there too, as the user says, and committed. A System question leaves the ledger once it's answered, except one answered with an exception for another product, which keeps its answer until that product's update writes it.
 
 ## Phase 4 — Push
 
