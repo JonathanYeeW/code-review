@@ -1,7 +1,7 @@
 # Core Product Flow — A Pull Request Handed Over to a Final Approval
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-19
+**Updated:** 2026-12-20
 **Context:** Starts when the user hands the reviewer a pull request. Ends when the user gives the go or the no-go, and the pull request moves on to its harvest.
 
 ## Summary
@@ -24,7 +24,7 @@ PHASE 1: READ (the reviewer, alone)
 PHASE 2: WRITE (the orchestrator, alone)
 
   5. Each finding held to one test
-       → a problem this change didn't cause: named for the user
+       → a problem this change didn't cause or alter: named for the user
        → a claim that doesn't hold, or a finding that fails the test: dropped
   6. One review written, every Call left to the author
 
@@ -81,7 +81,7 @@ Each read starts from a different side, the data, the screen or what the team ru
 
 **Step 4: Every claim checked before it's written down.** A wrong comment costs the user a read, and it can be applied by someone who trusts it.
 
-- A claim about what the product does, the description's included, is traced from where the person starts, not from the line it sits on, through to what decides it. A test is followed to its last step, and a library through the app that hosts it and each platform's own part. A claim that two things give the same result is tried where they could differ.
+- A claim about what the product does, the description's included, is traced from where the person starts, not from the line it sits on, through to what decides it. A test is followed to its last step, and a library through the app that hosts it and each platform's own part. A claim that two things give the same result is tried where they could differ. A claim that something never or only happens, that nothing else does it, or that there's no way out is tried on every way in and every other control on the screen, in code the change doesn't touch too, and in the tools it runs with, read from those tools' own code and logs.
 - A claim about what someone sees or hears is checked in the running thing, such as a live page opened in a browser, not worked out from its code. When any claim can only be tried in a stand-in, such as a rehearsal script or saved markup, what the stand-in supplies that the real thing wouldn't is checked and said. What can't be opened or stood in for is a Question.
 - A claim that code can change safely, and any code or command a finding recommends, is tried in the read's copy, then undone. One that fails is fixed or dropped.
 - What can't be checked here, such as an end-to-end test that needs the user's device, becomes a Question, or is named for the user.
@@ -108,11 +108,11 @@ Then it goes out only if its claim still holds when checked again, and one of th
 - It would lead the next person to change this code into a bug. A name that could be better isn't enough.
 
 
-The number of reads that found a Fix or Call doesn't decide whether it goes out. Everything else is dropped, with three exceptions: every Nit that holds, a Question that bears on the test, and one Fix listing the tests a standard says new behavior should have. Dropped findings, and problems this change didn't cause, are listed for the user at step 9. So is a line in the system knowledge that the change shows is wrong or out of date, which isn't the author's to answer and is left for the harvest.
+The number of reads that found a Fix or Call doesn't decide whether it goes out. Everything else is dropped, with three exceptions: every Nit that holds, a Question that bears on the test, and one Fix listing the tests a standard says new behavior should have. Dropped findings, and problems this change didn't cause, are listed for the user at step 9. An older problem is held to the test as if this pull request wrote it when the change alters what the problem does, such as a failure that was loud and is now silent, or one that now reaches more people. A line in the system knowledge that the change shows is wrong or out of date is listed at step 9 too, since it isn't the author's to answer, and is left for the harvest.
 
 **Step 6: One review written, every Call left to the author.** It follows `writing-styles/review-comments/`: a body that opens with a whiteboard paragraph in the reviewer's own words, from the code it read, never the description's, and one comment per finding. The body says something hasn't happened, or isn't anywhere, only if someone looked. A Question always gets its own thread, on the nearest changed line. So does a finding about the description. Comments go in the order the person meets the changes, then the ones they never see, such as tests and docs, and each goes on a line inside the diff's hunks.
 
-Then a fresh read, which saw none of the reads, checks every statement in the body. It applies each of the review's own suggestions as the author would, a remedy a Question names or points to and a Call's options included, and checks it against everything it reaches: every state (a blank setting, a flag left from earlier, and an older check beside it taken out), whatever does the same job beside it, what the thing it changes already did, every case of what it describes, the finished text it lands in with the review's other suggestions applied, the steps after it, to what they print and leave behind, the failure of anything it adds, everything that reads what it changes, a library's own source, each word that widens a claim, every other line that says the old thing, the pull request's description included, and the tests and coverage entries the repository asks for when behavior is added. The author may apply a suggestion on trust, so a wrong one costs more than a wrong finding. When several comments that go out change one paragraph, the first gives the whole finished paragraph. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, such as "The reviewer's recommendation, not decided by Sam."
+Then a fresh read, which saw none of the reads, checks every statement in the body. It applies each of the review's own suggestions as the author would, a remedy a Question names or points to and a Call's options included, and checks it against everything it reaches: every state (a blank setting, a flag left from earlier, and an older check beside it taken out), whatever does the same job beside it, what the thing it changes already did, every case of what it describes, the finished text it lands in with the review's other suggestions applied, each word of the old line it drops, the steps after it, to what they print and leave behind, the failure of anything it adds, everything that reads what it changes, a library's own source, each word that widens a claim, every other line that says the old thing, the pull request's description and copies outside the repository included, the tests and coverage entries the repository asks for when behavior is added, and any test runs in progress that it would make start over. What has to change with a suggestion is worked out for each comment by itself. A false line that isn't needed comes out, instead of gaining its exceptions, and a comment whose wording turns on one word says which. The author may apply a suggestion on trust, so a wrong one costs more than a wrong finding. When several comments that go out change one paragraph, or one line of the description, the first gives the whole finished text, and the others point to it. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's, such as "The reviewer's recommendation, not decided by Sam."
 
 ---
 
@@ -192,6 +192,8 @@ Once the user has decided, the harvest in `cpf_harvesting.md` runs.
 | A document the change made wrong was skipped | Step 2 | Its folder was skipped on a guess, not a search |
 | A comment said how a screen looks, and it doesn't look that way | Step 4 | It was read from the code or a stand-in, not the running thing |
 | A false claim in the description went through | Step 4 | The reads stopped at the first place that agreed with it |
+| The docs said nothing else does something, and a tool did | Step 4 | The claim wasn't tried in the tools the change runs with |
+| An old problem got worse, and the review only mentioned it | Step 5 | It was taken as not caused by the change, which had altered what it does |
 | A bug showed only when two things happened at once | Step 3 | The read from the screen tried one thing at a time |
 | A standard went unchecked | Step 3 or 5 | Every read skipped it, and nobody read the diff against it |
 | A post came back "Line could not be resolved" | Step 6 | A comment's line was outside the diff's hunks |
