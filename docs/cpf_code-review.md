@@ -1,7 +1,7 @@
 # Core Product Flow — Fresh Install to a Seasoned Reviewer
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-19
+**Updated:** 2026-12-20
 **Context:** Starts when the user puts the plugin somewhere their LLM can read it. Ends when the user's corrections have become rare.
 
 ## Summary
@@ -74,12 +74,12 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 
 **Step 7: Three independent reads, from one brief.** The reviewer writes a brief of what's changing and what it opened, which gives every changed file to at least one read. Each read starts from it alone, on a different side of the change, because separate reads find different things. The reviewer runs the whole test suite once while they work.
 
-**Step 8: One review written from the three.** An orchestrator checks each claim, holds each finding to one test, and writes one review. This step decides how long the review is.
+**Step 8: One review written from the three.** An orchestrator checks each claim, holds each finding to one test, an older problem the change alters included, and writes one review. This step decides how long the review is.
 
-- Each claim is followed to what decides it, and what someone sees is checked in the running thing. One that doesn't hold against the code is dropped, because a wrong comment costs the user a read.
+- Each claim is followed to what decides it, and what someone sees is checked in the running thing. A claim that something never or only happens is tried everywhere it could be false. One that doesn't hold against the code is dropped, because a wrong comment costs the user a read.
 - Each comment is a Call, a Fix, a Nit or a Question, written the way `writing-styles/review-comments/` shows.
 - Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's.
-- A fresh read checks every statement in the body, and tries each of the review's own suggestions as the author would, where it lands and with the others applied, and on whatever does the same job beside it, since an author may apply one on trust.
+- A fresh read checks every statement in the body, and tries each of the review's own suggestions as the author would, where it lands, with the others applied, and on whatever does the same job beside it, since an author may apply one on trust. It lists what has to change with each.
 
 **Step 9: The user processes it: what it does, then the Calls.** The user confirms they understand what the pull request does, then that each Call is real and correct. They don't decide the Calls.
 
