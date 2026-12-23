@@ -1,7 +1,7 @@
 # Core Product Flow — Fresh Install to a Seasoned Reviewer
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-22
+**Updated:** 2026-12-23
 **Context:** Starts when the user puts the plugin somewhere their LLM can read it. Ends when the user's corrections have become rare.
 
 ## Summary
@@ -74,18 +74,18 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 
 **Step 7: Three independent reads, from one brief.** The reviewer writes a brief of what's changing and what it opened, which gives every changed file to at least one read. Each read starts from it alone, on a different side of the change, because separate reads find different things. The reviewer runs the whole test suite once while they work.
 
-**Step 8: One review written from the three.** An orchestrator checks each claim, holds each finding to one test, an older problem the change alters included, accounts for every finding the reads wrote, and writes one review. This step decides how long the review is.
+**Step 8: One review written from the three.** An orchestrator checks each claim, holds each finding to one test, an older problem the change alters included, accounts for every finding the reads wrote, asks for the runs the change needs before the merge, and writes one review. A read that skipped a doc on the brief's list is sent back to open it first. This step decides how long the review is.
 
-- Each claim is followed to what decides it, and what someone sees is checked in the running thing. A claim that something never or only happens is tried everywhere it could be false. One that doesn't hold against the code is dropped, because a wrong comment costs the user a read.
+- Each claim is followed to what decides it, and what someone sees is checked in the running thing. A claim that something never or only happens is tried everywhere it could be false, on cases taken from what defines them. One that doesn't hold against the code is dropped, because a wrong comment costs the user a read.
 - Each comment is a Call, a Fix, a Nit or a Question, written the way `writing-styles/review-comments/` shows.
 - Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's.
 - A fresh read checks every statement in the body, and tries each of the review's own suggestions as the author would, where it lands, from the first step to the last, with the others applied, and on whatever does the same job beside it, since an author may apply one on trust. It lists what has to change with each.
 
 **Step 9: The user processes it: what it does, then the Calls.** The user confirms they understand what the pull request does, then that each Call is real and correct. They don't decide the Calls.
 
-**Step 10: "Calls are right, post it."** Nothing is posted without the user's word, or the word of a manager standing in for them. An amendment says how posting works on this machine. The reviewer never messages another session, so the user tells the author.
+**Step 10: "Calls are right, post it."** Nothing is posted without the user's word, or the word of a manager standing in for them. A Fix made before the post goes up only when one of them wants it on the record. An amendment says how posting works on this machine. The reviewer never messages another session, so the user tells the author.
 
-**Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push and follows each fix everywhere it reaches, unless the push only applies the review's suggestions word for word, or the user, or a manager standing in for them, asks for a shorter check. Work nobody has reviewed yet is held to the first review's test, every reply is checked as a claim, any suggestion or correction the reviewer drafts gets a fresh read of its own, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
+**Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push and follows each fix everywhere it reaches, unless the push only applies the review's suggestions word for word, or the user, or a manager standing in for them, asks for a shorter check. Work nobody has reviewed yet is held to the first review's test, every reply is checked as a claim, what's said about a run is held to that run's own record, any suggestion or correction the reviewer drafts gets a fresh read of its own, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
 
 **Step 12: The reviewer says it's ready, and the user gives the go or the no-go.** The reviewer reads the description again, and on a public repository searches everything the merge publishes for private names. It names anything an approval would leave out, and any new promise nobody has run. Any line in the approval about a step still owed is checked again on the go. Nothing merges on the reviewer's word alone.
 
