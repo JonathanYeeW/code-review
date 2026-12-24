@@ -1,12 +1,12 @@
 # Code Review
 
-**Version:** 3.11.0. Upgrading an install from 2.x: [`migrations/sop_migrate-2-to-3.md`](migrations/sop_migrate-2-to-3.md).
+**Version:** 3.12.0. Upgrading an install from 2.x: [`migrations/sop_migrate-2-to-3.md`](migrations/sop_migrate-2-to-3.md).
 
 ## What Is Code Review?
 
 Code Review is a set of plain-text procedures an LLM follows to review pull requests, so the user can honestly put their name on a review they didn't write. The reviewer, the LLM following these procedures, does the reading. The user does the understanding and the judging: they understand what the pull request does and stand behind its Calls. The Fixes and Nits belong to the reviewer.
 
-A good review depends on knowing how the user writes code, how they build systems, and how the product works, and every LLM session starts knowing none of them. The plugin gives the reviewer a place to keep all three and start each review from them.
+A good review depends on knowing how the user writes code, how they build systems, and how the product works, and every LLM session starts knowing none of them. The package gives the reviewer a place to keep all three and start each review from them.
 
 It's built for work, where the author is a colleague, reviews run over days, and several pull requests are open at once. The steps of a review and how its comments read are the same for every install, meaning each machine the user sets it up on. What differs is what that install knows.
 
@@ -16,7 +16,7 @@ It's built for work, where the author is a colleague, reviews run over days, and
 
 **Review.** The reviewer reads what it knows, then starts three independent reads of the pull request, and an orchestrator weighs them into one review. When it's ready, it asks "Process it?", then walks the user through it: what the pull request does in product language, which the user confirms they understand, then each Call, which the user confirms is real. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's. On "Calls are right, post it", it posts. Every stop says who has the ball. Each re-review checks the author's push like a new diff, then walks the user through what changed. The user gives the final approval.
 
-**Harvest,** without the user. The reviewer learns from what the user corrected, promotes a correction that keeps coming back into a rule, and notes which product docs haven't been checked against the change. It tells the user what changed in a short note and asks nothing.
+**Harvest,** without the user. The reviewer learns from what the user corrected, proposes a correction that keeps coming back as a rule, which waits for the user's yes, and notes which product docs haven't been checked against the change. It tells the user what changed in a short note and asks nothing.
 
 **Update the wiki,** whenever the user says. It reads everything merged since the product's docs were last synced, reviewed or not, checks what each change made wrong against the code, and writes it where the docs live. A change in a git repository waits on a branch for `push the wiki`.
 
@@ -27,7 +27,7 @@ The whole flow is `docs/cpf_code-review.md`, and each procedure has its own CPF 
 ```
 code-review/
 ├── README.md                        ← this file
-├── CONTRIBUTING.md                  ← what a change to the plugin has to satisfy
+├── CONTRIBUTING.md                  ← what a change to the package has to satisfy
 ├── .gitignore                       ← leaves local/ out
 ├── LICENSE                          ← MIT
 ├── docs/
@@ -70,9 +70,9 @@ code-review/
         └── README.md                ← index of this directory
 ```
 
-## The Plugin and the Install
+## The Package and the Install
 
-**The plugin** is the harness: the procedures, the flow and the comment style. It's published and the same for everyone, and a review never changes it. A change to it is a pull request on this repository.
+**The package** is the harness: the procedures, the flow and the comment style. It's published and the same for everyone, and a review never changes it. A change to it is a pull request on this repository.
 
 **The install** is what the reviewer knows on one machine, kept in `local/`. It's its own git repository with no remote, since what it holds names real places. Every change a procedure makes is a commit, so the user can read the history or revert it. Each folder's README routes to everything about it, including docs that live elsewhere.
 
@@ -106,9 +106,9 @@ How they read is in `writing-styles/review-comments/`, and the examples are the 
 
 ## Amendments
 
-An amendment is a file in `local/amendments/` that says how this machine carries out a step, such as posting through a reviewer account on one machine and having none on another, or running on a different LLM client. With no amendment, the plugin's plain default applies: a review is posted from the user's own GitHub sign-in.
+An amendment is a file in `local/amendments/` that says how this machine carries out a step, such as posting through a reviewer account on one machine and having none on another, or running on a different LLM client. With no amendment, the package's plain default applies: a review is posted from the user's own GitHub sign-in.
 
-An amendment can change how a step is carried out, never what the step is. It never edits the plugin, so updating the plugin never overwrites it.
+An amendment can change how a step is carried out, never what the step is. It never edits the package, so updating the package never overwrites it.
 
 ## Getting Started
 
@@ -126,6 +126,7 @@ You need an LLM client that can read and write files and run commands, `git`, an
 | `re-review <pull request>` | `procedures/sop_review-a-pr.md`, Phase 5 |
 | `review status` | `procedures/sop_review-a-pr.md`: what's open, and who has the ball |
 | `harvest <pull request>` | `procedures/sop_harvest.md`, for a review that wasn't harvested at the time |
+| `promotions` | `procedures/sop_harvest.md`, Promotions: the rules waiting for a yes |
 | `update the wiki` | `procedures/sop_update-the-wiki.md` |
 | `push the wiki` | `procedures/sop_update-the-wiki.md`, Phase 4 |
 | `migrate the install` | `migrations/sop_migrate-2-to-3.md`, once, on an install set up with 2.x |
