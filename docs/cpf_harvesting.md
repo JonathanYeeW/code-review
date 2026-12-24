@@ -37,7 +37,7 @@ PHASE 3: TELL (the reviewer)
 
 ## Phase 1: Learn
 
-The reviewer works out what changed in what it knows, without asking. The one exception is a harvest in a later session on the user's own sign-in, where the reviewer's earlier replies carry the user's name: it shows them and asks which are the user's. It starts at once and doesn't wait for the merge, unless a manager stands in for the user. Then it runs when the manager says the pull request has merged, and a change to a long-term standard waits for its word.
+The reviewer works out what changed in what it knows, without asking. The one exception is a harvest in a later session on the user's own sign-in, where the reviewer's earlier replies carry the user's name: it shows them and asks which are the user's. It starts at once and doesn't wait for the merge, unless a manager stands in for the user. Then it runs when the manager says the pull request has merged, and an exception to a long-term standard waits for its word. A promotion waits for the user's own.
 
 **Step 1: Everything the user said is gathered.** From the pull request's threads, the author's comments, the ticket and the session, in the user's words. The reviewer's own posts are left out, since on the user's sign-in they carry the user's name.
 
