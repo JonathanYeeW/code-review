@@ -1,6 +1,6 @@
 # Code Review
 
-**Version:** 3.12.0. Upgrading an install from 2.x: [`migrations/sop_migrate-2-to-3.md`](migrations/sop_migrate-2-to-3.md).
+**Version:** 3.13.0. Upgrading an install from 2.x: [`migrations/sop_migrate-2-to-3.md`](migrations/sop_migrate-2-to-3.md).
 
 ## What Is Code Review?
 
@@ -16,7 +16,7 @@ It's built for work, where the author is a colleague, reviews run over days, and
 
 **Review.** The reviewer reads what it knows, then starts three independent reads of the pull request, and an orchestrator weighs them into one review. When it's ready, it asks "Process it?", then walks the user through it: what the pull request does in product language, which the user confirms they understand, then each Call, which the user confirms is real. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's. On "Calls are right, post it", it posts. Every stop says who has the ball. Each re-review checks the author's push like a new diff, then walks the user through what changed. The user gives the final approval.
 
-**Harvest,** without the user. The reviewer learns from what the user corrected, proposes a correction that keeps coming back as a rule, which waits for the user's yes, and notes which product docs haven't been checked against the change. It tells the user what changed in a short note and asks nothing.
+**Harvest,** without the user. The reviewer learns from what the user corrected, promotes a correction that keeps coming back into a rule, and notes which product docs haven't been checked against the change. It tells the user what changed in a short note and asks nothing.
 
 **Update the wiki,** whenever the user says. It reads everything merged since the product's docs were last synced, reviewed or not, checks what each change made wrong against the code, and writes it where the docs live. A change in a git repository waits on a branch for `push the wiki`.
 
@@ -126,7 +126,6 @@ You need an LLM client that can read and write files and run commands, `git`, an
 | `re-review <pull request>` | `procedures/sop_review-a-pr.md`, Phase 5 |
 | `review status` | `procedures/sop_review-a-pr.md`: what's open, and who has the ball |
 | `harvest <pull request>` | `procedures/sop_harvest.md`, for a review that wasn't harvested at the time |
-| `promotions` | `procedures/sop_harvest.md`, Promotions: the rules waiting for a yes |
 | `update the wiki` | `procedures/sop_update-the-wiki.md` |
 | `push the wiki` | `procedures/sop_update-the-wiki.md`, Phase 4 |
 | `migrate the install` | `migrations/sop_migrate-2-to-3.md`, once, on an install set up with 2.x |
