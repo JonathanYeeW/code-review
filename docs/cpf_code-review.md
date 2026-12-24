@@ -39,7 +39,7 @@ PHASE 2: REVIEW (the reviewer reads, the user understands, the author decides)
 PHASE 3: HARVEST (the reviewer, on its own)
 
   13. What did this teach about how the user likes code written?
-  14. The reviewer updates its standards, and proposes what keeps coming back
+  14. The reviewer updates its standards, promoting what keeps coming back
   15. A note of which product docs are still to be checked
   16. The user gets a short note
 
@@ -83,9 +83,9 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 
 **Step 9: The user processes it: what it does, then the Calls.** The user confirms they understand what the pull request does, then that each Call is real and correct. They don't decide the Calls.
 
-**Step 10: "Calls are right, post it."** Nothing is posted without the user's word, or the word of a manager standing in for them. A Fix made before the post goes up only when one of them wants it on the record. An amendment says how posting works on this machine. The reviewer never messages another session, so the user tells the author.
+**Step 10: "Calls are right, post it."** Nothing is posted without the user's word, or the word of a manager standing in for them. A Fix made before the post goes up only when one of them wants it on the record. Just before the post, the reviewer reads the description, the head, the ticket's decisions and its record folder again, and corrects a comment they no longer bear out. An amendment says how posting works on this machine. The reviewer never messages another session, so the user tells the author.
 
-**Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push and follows each fix everywhere it reaches, unless the push only applies the review's suggestions word for word, or the user, or a manager standing in for them, asks for a shorter check. Work nobody has reviewed yet is held to the first review's test, every reply is checked as a claim, what's said about a run is held to that run's own record, any suggestion or correction the reviewer drafts gets a fresh read of its own, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
+**Step 11: The author pushes, and the reviewer checks it like a new diff.** One fresh read covers the push and follows each fix everywhere it reaches, unless the push only applies the review's suggestions word for word, or the user, or a manager standing in for them, asks for a shorter check. Work nobody has reviewed yet is held to the first review's test, every reply is checked as a claim, what's said about a run is held to that run's own record, the ticket's decisions are read against the push and again before the replies are posted, any suggestion or correction the reviewer drafts gets a fresh read of its own, and the user reads the re-review, which opens with what the pull request is for, before it's posted. A thread resolves only when the code meets its comment. An answer alone never resolves one.
 
 **Step 12: The reviewer says it's ready, and the user gives the go or the no-go.** The reviewer reads the description again, and on a public repository searches everything the merge publishes for private names. It names anything an approval would leave out, and any new promise nobody has run. Any line in the approval about a step still owed is checked again on the go. Nothing merges on the reviewer's word alone.
 
@@ -97,7 +97,7 @@ The reviewer turns what happened into what the next review knows. It runs on its
 
 **Step 13: What did this teach about how the user likes code written?** A correction is anything the user changed, closed or overruled, or had to ask about. A new one goes into short-term memory, in the user's words.
 
-**Step 14: The reviewer updates its standards, and proposes what keeps coming back.** A correction that has come back two or three times, by judgment rather than a count, waits in the ledger as a promotion, and becomes a long-term rule on the user's yes, never anyone else's. Entries that never came back drop off. Every change is a commit in `local/`, so git is the undo.
+**Step 14: The reviewer updates its standards, promoting what keeps coming back.** A correction that has come back two or three times, by judgment rather than a count, becomes a long-term rule, with no question to the user. Entries that never came back drop off. Every change is a commit in `local/`, so git is the undo.
 
 **Step 15: A note of which product docs are still to be checked.** A pull request usually carries its own docs. The harvest adds a Docs behind row for the rest, and the user says `update the wiki` when they want them checked. That's also when the user is asked about any line in the system knowledge a review showed was out of date. `review status` says how many pull requests have merged since the last check, and when that was.
 
