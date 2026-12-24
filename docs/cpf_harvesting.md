@@ -16,7 +16,7 @@ PHASE 1: LEARN (the reviewer, on its own)
   1. Everything the user said is gathered
   2. The corrections are found
   3. Each is compared with the coding standards
-       → come back two or three times: promoted
+       → come back two or three times: a promotion, waiting for the user
 
         ~~~~~~~~ handoff to memory ~~~~~~~~
 
@@ -46,7 +46,7 @@ The reviewer works out what changed in what it knows, without asking. The one ex
 **Step 3: Each is compared with the coding standards.** By principle and by the user's words, not by exact match.
 
 - A new one is a short-term entry.
-- One that's come back two or three times, by judgment rather than a count, is promoted to a long-term rule. Recurrence across reviews is the evidence, and nothing is voted on.
+- One that's come back two or three times, by judgment rather than a count, is ready to become a long-term rule, on the user's yes. Recurrence across reviews is the evidence, and nothing is voted on.
 - One that goes against a long-term standard becomes an exception to it.
 
 ---
@@ -55,7 +55,7 @@ The reviewer works out what changed in what it knows, without asking. The one ex
 
 The reviewer makes the changes itself, and the history in `local/` is what keeps them reversible.
 
-**Step 4: Short-term and long-term standards are updated.** A promotion is written as a rule in the long-term folder, its README index is updated, and the short-term entry is removed. An entry seen once that hasn't been seen again in about 20 harvested pull requests drops off. One seen more than once stays until it's promoted or marked no. One marked no stays, so it isn't proposed again. A source the user doesn't control, and the system knowledge, are never changed. A lesson about how a system is built goes under System questions in `local/ledger.md`, with the words it would become, and the user is asked at the next `update the wiki`.
+**Step 4: Short-term and long-term standards are updated.** An exception is written into the long-term folder, and its README index is updated. A promotion waits under Promotions in `local/ledger.md`, with its short-term entry kept, until the user says `promotions`, or a session that runs their batches brings it. Nobody's word stands in for the user's, a manager's included. On a yes it's written as a rule and the short-term entry is removed; on a no the entry is marked no. An entry seen once that hasn't been seen again in about 20 harvested pull requests drops off. One seen more than once stays until it's promoted or marked no. One marked no stays, so it isn't proposed again. A source the user doesn't control, and the system knowledge, are never changed. A lesson about how a system is built goes under System questions in `local/ledger.md`, with the words it would become, and the user is asked at the next `update the wiki`.
 
 **Step 5: A Docs behind row, for the product's docs.** A pull request usually carries its own docs. The row says its product's other docs haven't been checked against it: the pull request, its product, whether it has merged, and which docs it changed. The harvest never runs `update the wiki`, which is its own run on the user's word. A repository whose docs land with each change, and name no synced commit, gets no Docs behind row. `review status` says how many pull requests have merged since the last check, and when that was.
 
@@ -65,13 +65,13 @@ The reviewer makes the changes itself, and the history in `local/` is what keeps
 
 ## Phase 3: Tell
 
-**Step 7: The user gets a short note.** What changed in the standards, or that nothing did, any rule promoted, in a line, any Docs behind row added, any comment whose claim proved false or fell short, and any plugin suggestion or System question. It leaves out the reasoning and asks nothing. Git is the undo, and the user can say to take a promotion back.
+**Step 7: The user gets a short note.** What changed in the standards, or that nothing did, any promotion now waiting for the user, in a line, any Docs behind row added, any comment whose claim proved false or fell short, and any plugin suggestion or System question. It leaves out the reasoning and asks nothing. Git is the undo.
 
 A note might read:
 
 ```
 Harvest of #221
-Coding standards: 1 updated in short-term, 1 promoted: "a helper with one caller goes inline" (writing/functions.md)
+Coding standards: 1 updated in short-term, 1 promotion waiting for you: "a helper with one caller goes inline" (writing/functions.md)
 Product docs: Docs behind row added; it merged and changed wiki_orders.md
 Nothing removed
 Plugin suggestion: a re-review should grep every copy of a reason it disproves
@@ -85,7 +85,7 @@ System question: when the kiosk shows the full-screen error
 | Symptom | Where it died | What it means |
 |---|---|---|
 | The same correction keeps coming back | Step 3 | It was never compared with short-term memory, or it was compared by words instead of principle |
-| A rule appeared that the user didn't want | Step 4 | It was promoted on too little. The user says to take it back, and git undoes it |
+| A rule appeared that the user didn't want | Step 4 | It was written without the user's yes. Git undoes it |
 | A correction kept coming back and never became a rule | Step 4 | Its entry was dropped by age between one time and the next |
 | The user is reading long reports | Step 7 | The note carried the reasoning, not just what changed |
 | A wrong change can't be found or undone | Step 6 | It was made without a commit |

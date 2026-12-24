@@ -24,7 +24,7 @@ No input needed at this step. Read `local/amendments/README.md` first, and use t
 2. **Find the corrections.** A correction is anything the user changed, closed or overruled, including a Call they said was wrong, a pull request closed without a word, a dropped finding they brought back, and anything they had to ask that the review should have told them. Note any comment whose claim proved false, and any that fell short.
 3. **Coding standards.** Search `local/coding-standards/short-term.md` and the long-term README for each correction, by principle and by the user's words.
    - Not there: a new short-term entry.
-   - In short-term: add this one to its entry. When it has come back two or three times, by judgment and not a count, promote it. It should read as the same principle, not the same words.
+   - In short-term: add this one to its entry. When it has come back two or three times, by judgment and not a count, it's ready to promote, which waits for the user (Phase 2 step 2). It should read as the same principle, not the same words.
    - Against a long-term standard: an exception to it.
    - A Code call on a References rule that conflicts with a long-term standard: the author's decision, written in that reference's row.
 
@@ -35,14 +35,18 @@ No input needed at this step. Read `local/amendments/README.md` first, and use t
 No input needed at this step.
 
 1. **Short-term.** Update `local/coding-standards/short-term.md` in the shape the example shows. Remove any entry seen once that hasn't been seen again in about 20 harvested pull requests since it last changed, counting the distinct pull requests `git -C local log --grep '^harvest'` names, not the commits. One seen more than once stays until it's promoted or marked no. One marked no stays, so it isn't proposed again.
-2. **Long-term.** Write a promotion or an exception into `local/coding-standards/long-term/`, in the folder and shape its `CONTRIBUTING.md` says, or, without one, as the example shows, and remove the short-term entry. Update the folder's README. Where a manager stands in for the user, this step waits for its word: commit the rest, leave the short-term entry, and name the change in the note. Never change `local/system/` or a References row's source. A lesson about how a system is built, one noted in the review's ledger row included, goes under System questions in `local/ledger.md`, adding the section if the ledger has none: the file, what it says, what's true and where it was seen, and the words it would become. It never goes under Plugin suggestions.
+2. **Long-term.** Write an exception into `local/coding-standards/long-term/`, in the folder and shape its `CONTRIBUTING.md` says, or, without one, as the example shows, and update the folder's README. A promotion waits for the user: write it under `## Promotions` in `local/ledger.md`, adding the section if the ledger has none, with the rule's words, the file it would go in, and the short-term entry it comes from, which stays until the user answers. Nobody else's word stands in for the user's on a promotion, a manager's included. It's written per Promotions, below. Never change `local/system/` or a References row's source. A lesson about how a system is built, one noted in the review's ledger row included, goes under System questions in `local/ledger.md`, adding the section if the ledger has none: the file, what it says, what's true and where it was seen, and the words it would become. It never goes under Plugin suggestions.
 3. **The product's docs.** Add a row under Docs behind in `local/ledger.md`, adding the section if the ledger has none: the pull request, its product, whether it has merged, and which docs it changed. The harvest never runs `update the wiki`, which is its own run on the user's word. A repository whose docs land with each change, and name no synced commit, gets no Docs behind row. A repository missing from `local/product/README.md` gets its row there.
 4. **The ledger.** Remove the review's row from `local/ledger.md`. A lesson about how a review runs, or a comment that shows the style somewhere the plugin's examples don't, goes under Plugin suggestions, never into the plugin.
 5. **Commit `local/`,** in its own repository, with a message starting `harvest` and naming the pull request. It has no remote.
 
 ## Phase 3 — Tell
 
-Send one message, in the shape the example shows: what changed under each heading, or that nothing did, any rule promoted, in a line, any Docs behind row added, any comment whose claim proved false or that fell short, and any plugin suggestion or System question. Leave out the reasoning. Ask nothing; git is the undo, and the user can say to take a promotion back.
+Send one message, in the shape the example shows: what changed under each heading, or that nothing did, any promotion now waiting for the user, in a line, any Docs behind row added, any comment whose claim proved false or that fell short, and any plugin suggestion or System question. Leave out the reasoning. Ask nothing; git is the undo.
+
+## Promotions
+
+The user says `promotions`, or a session that runs their batches brings the ones waiting. For each under `## Promotions` in `local/ledger.md`, show the rule's words, the file it would go in, and the sightings in its short-term entry, and ask. On a yes, write it into `local/coding-standards/long-term/` as Phase 2 step 2 says for an exception, update the folder's README, and remove the short-term entry and the ledger item. On a no, mark the short-term entry no, so it isn't proposed again, and remove the ledger item. On anything else, leave both. Commit `local/` with a message starting `promotions`.
 
 ---
 
@@ -56,7 +60,15 @@ A short-term entry, in `local/coding-standards/short-term.md`:
 - pbj-co/pbj#218: "this wrapper has one caller, just call it directly"
 ```
 
-A promoted rule, in `local/coding-standards/long-term/writing/functions.md`:
+A promotion waiting, in `local/ledger.md`:
+
+```
+## Promotions
+
+- "A helper earns its own name by being used in more than one place." To `long-term/writing/functions.md`, from short-term's "A helper with one caller goes inline", Seen 2
+```
+
+The rule once the user says yes, in `local/coding-standards/long-term/writing/functions.md`:
 
 ````
 ## A Helper Earns Its Name
@@ -82,7 +94,7 @@ A note, after #221 at the PB&J Machine Company:
 
 ```
 Harvest of #221
-Coding standards: 1 updated in short-term, 1 promoted: "a helper with one caller goes inline" (writing/functions.md)
+Coding standards: 1 updated in short-term, 1 promotion waiting for you: "a helper with one caller goes inline" (writing/functions.md)
 Product docs: Docs behind row added; it merged and changed wiki_orders.md
 Nothing removed
 Plugin suggestion: a re-review should grep every copy of a reason it disproves
