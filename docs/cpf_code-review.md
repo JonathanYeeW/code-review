@@ -1,7 +1,7 @@
 # Core Product Flow — Fresh Install to a Seasoned Reviewer
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-23
+**Updated:** 2026-12-25
 **Context:** Starts when the user puts the plugin somewhere their LLM can read it. Ends when the user's corrections have become rare.
 
 ## Summary
@@ -79,7 +79,7 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 - Each claim is followed to what decides it, and what someone sees is checked in the running thing. A claim that something never or only happens is tried everywhere it could be false, on cases taken from what defines them. One that doesn't hold against the code is dropped, because a wrong comment costs the user a read.
 - Each comment is a Call, a Fix, a Nit or a Question, written the way `writing-styles/review-comments/` shows.
 - Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's.
-- A fresh read checks every statement in the body, and tries each of the review's own suggestions as the author would, where it lands, from the first step to the last, with the others applied, and on whatever does the same job beside it, since an author may apply one on trust. It lists what has to change with each.
+- A fresh read checks every statement in the body, and tries each of the review's own suggestions as the author would, where it lands, from the first step to the last, with the others applied, and on whatever does the same job beside it, since an author may apply one on trust. It lists what has to change with each, and what each was tried against.
 
 **Step 9: The user processes it: what it does, then the Calls.** The user confirms they understand what the pull request does, then that each Call is real and correct. They don't decide the Calls.
 
@@ -93,11 +93,11 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 
 ## Phase 3: Harvest
 
-The reviewer turns what happened into what the next review knows. It runs on its own once the user has decided, without waiting for the merge unless a manager stands in for the user, and asks nothing, except, when the user starts one by hand on a pull request still open, whether it was a go, and, in a later session on the user's own sign-in, which replies under their name are theirs. The detail is in `cpf_harvesting.md`, and the procedure is `sop_harvest.md`.
+The reviewer turns what happened into what the next review knows. It runs on its own once the user has decided, without waiting for the merge unless a manager stands in for the user, and asks nothing, except: when the user starts one by hand on a pull request still open, whether it was a go; in a later session on the user's own sign-in, which replies under their name are theirs; and where a manager stands in, its word on a change to a long-term standard. The detail is in `cpf_harvesting.md`, and the procedure is `sop_harvest.md`.
 
 **Step 13: What did this teach about how the user likes code written?** A correction is anything the user changed, closed or overruled, or had to ask about. A new one goes into short-term memory, in the user's words.
 
-**Step 14: The reviewer updates its standards, promoting what keeps coming back.** A correction that has come back two or three times, by judgment rather than a count, becomes a long-term rule, with no question to the user. Entries that never came back drop off. Every change is a commit in `local/`, so git is the undo.
+**Step 14: The reviewer updates its standards, promoting what keeps coming back.** A correction that has come back two or three times, by judgment rather than a count, becomes a long-term rule, with no question to the user. Where a manager stands in, the harvest's note asks for its word on each change to a long-term standard. Entries that never came back drop off. Every change is a commit in `local/`, so git is the undo.
 
 **Step 15: A note of which product docs are still to be checked.** A pull request usually carries its own docs. The harvest adds a Docs behind row for the rest, and the user says `update the wiki` when they want them checked. That's also when the user is asked about any line in the system knowledge a review showed was out of date. `review status` says how many pull requests have merged since the last check, and when that was.
 

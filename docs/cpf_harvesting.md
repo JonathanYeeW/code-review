@@ -1,7 +1,7 @@
 # Core Product Flow — A Decided Pull Request to a Short Note
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-19
+**Updated:** 2026-12-25
 **Context:** Starts when the user gives the go or the no-go on a pull request. Ends when the user has a short note saying what changed, with nothing to answer.
 
 ## Summary
@@ -37,7 +37,7 @@ PHASE 3: TELL (the reviewer)
 
 ## Phase 1: Learn
 
-The reviewer works out what changed in what it knows, without asking. The one exception is a harvest in a later session on the user's own sign-in, where the reviewer's earlier replies carry the user's name: it shows them and asks which are the user's. It starts at once and doesn't wait for the merge, unless a manager stands in for the user. Then it runs when the manager says the pull request has merged, and a change to a long-term standard waits for its word.
+The reviewer works out what changed in what it knows, without asking. The one exception is a harvest in a later session on the user's own sign-in, where the reviewer's earlier replies carry the user's name: it shows them and asks which are the user's. It starts at once and doesn't wait for the merge, unless a manager stands in for the user. Then it runs when the manager says the pull request has merged, and a change to a long-term standard waits for its word, which the note asks for. A no marks the entry no. A promotion never waits on the ledger for the user.
 
 **Step 1: Everything the user said is gathered.** From the pull request's threads, the author's comments, the ticket and the session, in the user's words. The reviewer's own posts are left out, since on the user's sign-in they carry the user's name.
 
@@ -65,7 +65,7 @@ The reviewer makes the changes itself, and the history in `local/` is what keeps
 
 ## Phase 3: Tell
 
-**Step 7: The user gets a short note.** What changed in the standards, or that nothing did, any rule promoted, in a line, any Docs behind row added, any comment whose claim proved false or fell short, and any plugin suggestion or System question. It leaves out the reasoning and asks nothing. Git is the undo, and the user can say to take a promotion back.
+**Step 7: The user gets a short note.** What changed in the standards, or that nothing did, any rule promoted, in a line, any Docs behind row added, any comment whose claim proved false or fell short, and any plugin suggestion or System question. It leaves out the reasoning and asks nothing, except a manager's word on a change to a long-term standard. Git is the undo, and the user can say to take a promotion back.
 
 A note might read:
 
@@ -90,4 +90,5 @@ System question: when the kiosk shows the full-screen error
 | The user is reading long reports | Step 7 | The note carried the reasoning, not just what changed |
 | A wrong change can't be found or undone | Step 6 | It was made without a commit |
 | The plugin changed after a harvest | Step 6 | A lesson went into the plugin instead of Plugin suggestions |
+| Promotions waited on the ledger for the user | Step 4 | A manager stood in, and the note didn't ask for its word |
 | A standard known to be out of date stayed that way | Step 4 | The lesson went under Plugin suggestions, where nobody asks the user about it |
