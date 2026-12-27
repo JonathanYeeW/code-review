@@ -1,7 +1,7 @@
 # Core Product Flow — A Pull Request Handed Over to a Final Approval
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-25
+**Updated:** 2026-12-27
 **Context:** Starts when the user hands the reviewer a pull request. Ends when the user gives the go or the no-go, and the pull request moves on to its harvest.
 
 ## Summary
@@ -77,7 +77,7 @@ The reviewer works alone, and changes nothing that anyone else can see.
 
 **Step 3: Three independent reads.** Each read has its own copy of the code, from a fresh clone when there's no checkout to use, and sees nothing of the others' work, because separate reads find different things. The reviewer runs the whole suite once while they work, from a script it writes, with each command written out and any package the brief keeps out of the checks left out of each by name, runs every check even after one fails, reads the first failure before the rest, and notes the runtime's version, and the reads don't see its results. Each read runs whatever its own trials need and reads the diff in the order the code runs, checking that every claim in the description holds, its Terms included. A read opens every doc the brief names, in full, and lists any it didn't.
 
-Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does, including right after the merge, before anything it calls is built. When a pull request changes only documents of another kind, the three sides are the facts, each held to the code, the settings, the live thing or the other documents it describes, the person following the document, and how a change to it lands and who relies on it.
+Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. One read runs in place of three only when the user, or a manager standing in for them, asks for it by naming its side. It starts from that side, still covers the whole diff, and the body and the approval name the two sides left out. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does, including right after the merge, before anything it calls is built. When a pull request changes only documents of another kind, the three sides are the facts, each held to the code, the settings, the live thing or the other documents it describes, the person following the document, and how a change to it lands and who relies on it.
 
 **Step 4: Every claim checked before it's written down.** A wrong comment costs the user a read, and it can be applied by someone who trusts it.
 
@@ -214,6 +214,7 @@ Once the user has decided, the harvest in `cpf_harvesting.md` runs.
 | An old problem got worse, and the review only mentioned it | Step 5 | It was taken as not caused by the change, which had altered what it does |
 | A case nobody tried was the one that failed | Step 4 | The read picked its own samples, instead of taking the cases from what defines them |
 | A bug showed only when two things happened at once | Step 3 | The read from the screen tried one thing at a time |
+| A small change got three reads, and the user stopped the review | Step 3 | Nobody asked for one read by naming its side |
 | A standard went unchecked | Step 3 or 5 | Every read skipped it, and none was sent back to open it |
 | A run the change needed came up only at the approval | Step 5 or 12 | The review didn't ask for it, or a fix reached a test the earlier list didn't have |
 | A post came back "Line could not be resolved" | Step 6 | A comment's line was outside the diff's hunks |

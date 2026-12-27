@@ -1,7 +1,7 @@
 # SOP — Review a Pull Request
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-25
+**Updated:** 2026-12-27
 **Purpose:** Review a pull request with three independent reads, walk the user through it until they can put their name on it, post it, and see it through to their final approval. What the user sees is `docs/cpf_reviewing-a-pr.md`.
 
 ---
@@ -32,7 +32,7 @@ No input needed at this step.
 
 No input needed at this step.
 
-Run three independent agents, each given this plugin's path, `local/`, the brief, `read-instructions.md` and its own worktree. None sees another's findings. A read opens every doc the brief names, in full, and lists any it didn't. `local/amendments/reads.md` says how on this machine. Default: subagents, if the client has them.
+Run three independent agents, each given this plugin's path, `local/`, the brief, `read-instructions.md` and its own worktree. None sees another's findings. One read runs in place of three only when the user, or a manager standing in for them, asks for it by naming its side. It starts from that side, still covers the whole diff, and the body and the approval name the two sides left out. It gets worktree `-a` and writes `read-a.md`, and `-c` isn't made. A read opens every doc the brief names, in full, and lists any it didn't. `local/amendments/reads.md` says how on this machine. Default: subagents, if the client has them.
 
 Each read starts from a different side, and still covers the whole diff:
 
@@ -117,7 +117,7 @@ On a yes, walk it in this order, one message each:
 
 A Call named wrong is rewritten or dropped, and shown again. A finding brought back is written as Phase 3 says. "Not now" leaves it unposted, removes every worktree this session made, and its ledger row says so; `review PR <number>` starts it again.
 
-On "post it", first read again what the comments rest on, as the last thing before the post: fetch the description and the head, read where the ticket's decisions are written down, and list its record folder, each as the brief names it. If any differs from what the reads were given, read every comment against it, correct one it makes wrong, checked as Phase 3 step 11 says, and read them again. The message after the post says what was corrected. Then post it as a comment review, never an approval: `gh api repos/<owner>/<repo>/pulls/<number>/reviews --input <file>`. `local/amendments/posting.md` says how on this machine, such as a reviewer account. Default: the user's own GitHub sign-in. If a post errors, list the pull request's reviews before trying again, since it may have gone through. Remove worktrees `-b`, `-c` and `-d`. Keep `-a` for Phase 5. Ball: the author.
+On "post it", first read again what the comments rest on, as the last thing before the post: fetch the description and the head, read where the ticket's decisions are written down, and list its record folder, each as the brief names it. If any differs from what the reads were given, read every comment against it, correct one it makes wrong, checked as Phase 3 step 11 says, and read them again. The message after the post says what was corrected. Then post it as a comment review, never an approval: `gh api repos/<owner>/<repo>/pulls/<number>/reviews --input <file>`. `local/amendments/posting.md` says how on this machine, such as a reviewer account. Default: the user's own GitHub sign-in. If a post errors, list the pull request's reviews before trying again, since it may have gone through. Remove worktrees `-b`, `-c`, if made, and `-d`. Keep `-a` for Phase 5. Ball: the author.
 
 **What was settled before the post.** A Call already answered goes out with its answer, as `examples/call-code.md` shows. Its thread resolves once the code and the description match the answer, and stays open if a manager says the user will rule on it. A Fix already made is checked at the new head, which the review then names, and isn't posted. When the user or a manager wants it on the record, it's posted anyway. In a first review it goes on the commit the reads read, and the body names that commit and the one the fix was checked at. In a re-review it's a new thread at the new head, naming the commit it was found at. Once the fix is checked, a reply says what fixed it and who accepted the finding, and the thread resolves. The gate's message and the approval say what was corrected. A pull request whose purpose changes before the post is read again in full by one fresh read, from a brief rewritten with the new decisions and without the first draft. The review is then written and checked again as a new one, and a Call already answered that still applies goes out with its answer.
 
