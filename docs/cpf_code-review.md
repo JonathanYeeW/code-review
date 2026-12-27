@@ -72,7 +72,7 @@ This is what the plugin is for. The detail is in `cpf_reviewing-a-pr.md`, and th
 
 **Step 6: The user says "review this PR <link>".** A small pull request is a good first one.
 
-**Step 7: Three independent reads, from one brief.** The reviewer writes a brief of what's changing and what it opened, which gives every changed file to at least one read. Each read starts from it alone, on a different side of the change, because separate reads find different things. The reviewer runs the whole test suite once while they work.
+**Step 7: Three independent reads, from one brief.** The reviewer writes a brief of what's changing and what it opened, which gives every changed file to at least one read, with the description and the reads' instructions saved beside it as files. Each read starts from it alone, on a different side of the change, because separate reads find different things. The reviewer runs the whole test suite once while they work, from a script.
 
 **Step 8: One review written from the three.** An orchestrator checks each claim, holds each finding to one test, an older problem the change alters included, accounts for every finding the reads wrote, asks for the runs the change needs before the merge, and writes one review. A read that skipped a doc on the brief's list is sent back to open it first. This step decides how long the review is.
 
