@@ -6,7 +6,7 @@
 
 ## Summary
 
-This flow is Phase 2 of `cpf_code-review.md`, in detail, seen from the user's side. The reviewer reads the pull request three times and writes one review, the user processes it and says to post it, and the author responds until the user approves. Read it before handing over a pull request. The steps are `../procedures/sop_review-a-pr.md`.
+This flow is Phase 2 of `cpf_code-review.md`, in detail, seen from the user's side. The reviewer reads the pull request three times, or once when asked, and writes one review, the user processes it and says to post it, and the author responds until the user approves. Read it before handing over a pull request. The steps are `../procedures/sop_review-a-pr.md`.
 
 ## Flow at a Glance
 
