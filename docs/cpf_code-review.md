@@ -25,8 +25,8 @@ PHASE 2: REVIEW (the reviewer reads, the user understands, the author decides)
 
   6.  The user says "review this PR <link>"
   7.  Three independent reads, or one, from one brief
-        → an amendment names another maker's model: read D beside them
-  8.  One review written from the three, or the one, and read D
+        → an amendment names another maker's model: read D beside them, at a first review
+  8.  One review written from the three, or the one, and read D where it ran
         → a claim that doesn't hold is dropped
   9.  The user processes it: what it does, then the Calls
   10. "Calls are right, post it"

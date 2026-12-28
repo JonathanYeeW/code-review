@@ -40,7 +40,7 @@ code-review/
 ├── procedures/
 │   ├── README.md                    ← index of this directory
 │   ├── sop_set-up.md                ← point it at the user's work
-│   ├── sop_review-a-pr.md           ← three reads or one, read D, one review, the user's walk and approval
+│   ├── sop_review-a-pr.md           ← three reads or one, read D (another maker's model, where an amendment names one), one review, the user's walk and approval
 │   ├── sop_harvest.md               ← what this review taught it
 │   └── sop_update-the-wiki.md       ← a product's docs, brought up to date
 ├── migrations/
