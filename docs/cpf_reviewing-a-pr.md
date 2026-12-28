@@ -49,7 +49,7 @@ PHASE 4: RE-REVIEW (the author, then the reviewer, then the user)
         → the code meets its comment: resolved
         → it doesn't, or only an answer came: a reply, and it stays open
   14. The user processes the re-review and says to post it
-       → loops 11–14 until the reviewer thinks it's good to go
+       → loops 11–14 until the reviewer thinks it's good to go, or a manager stops it after one
 
         ~~~~~~~~ handoff to the user ~~~~~~~~
 
@@ -77,7 +77,7 @@ The reviewer works alone, and changes nothing that anyone else can see.
 
 **Step 3: Three independent reads, or one.** Each read has its own copy of the code, from a fresh clone when there's no checkout to use, and sees nothing of the others' work, because separate reads find different things. The reviewer runs the whole suite once while they work, from a script it writes, with each command written out and any package the brief keeps out of the checks left out of each by name, runs every check even after one fails, reads the first failure before the rest, and notes the runtime's version, and the reads don't see its results. Each read runs whatever its own trials need and reads the diff in the order the code runs, checking that every claim in the description holds, its Terms included. A read opens every doc the brief names, in full, and lists any it didn't.
 
-Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. One read runs in place of three only when the user, or a manager standing in for them, asks for it by naming its side. It starts from that side, still covers the whole diff, and the body and the approval name the two sides left out. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does, including right after the merge, before anything it calls is built. When a pull request changes only documents of another kind, the three sides are the facts, each held to the code, the settings, the live thing or the other documents it describes, the person following the document, and how a change to it lands and who relies on it.
+Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. One read runs in place of three only when the user, or a manager standing in for them, asks for it with the pull request, by naming one of the three sides. It starts from that side, still covers the whole diff, and the body and the approval name the two sides no read started from. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does, including right after the merge, before anything it calls is built. When a pull request changes only documents of another kind, the three sides are the facts, each held to the code, the settings, the live thing or the other documents it describes, the person following the document, and how a change to it lands and who relies on it.
 
 **Step 4: Every claim checked before it's written down.** A wrong comment costs the user a read, and it can be applied by someone who trusts it.
 
@@ -172,7 +172,7 @@ The user can defer a check only they can run ("I'll run the end-to-end tests lat
 
 **From the second re-review on,** a new finding opens a thread only if someone would lose work or data, be stopped, be told something false, or be exposed to a security problem, after no more than one failure. Work the push adds that no round has reviewed, such as a second procedure, is held to the first review's test instead: its Fixes, Calls and Questions open threads, and its Nits go in the gate's message. Anything else new is named in the gate's message. If it's a defect, the approval names it too, as one that doesn't hold the approval. A defect in the review's own suggestion still goes on its thread, which resolves if it's below this bar. The user can have any of the rest posted.
 
-**Step 14: The user reads the re-review and says to post it.** One message, ready when the user comes back: the whiteboard paragraph, what the pull request does now where it changed, how each Call landed and whether the code does what the author decided, any new Calls, anything waiting on the user's word, each new Fix or Nit in a line, with what it would prevent and whether it holds the approval, the count of threads resolved, and a line for each thread left open. The loop runs until every thread is resolved or left open on the user's word.
+**Step 14: The user reads the re-review and says to post it.** One message, ready when the user comes back: the whiteboard paragraph, what the pull request does now where it changed, how each Call landed and whether the code does what the author decided, any new Calls, anything waiting on the user's word, each new Fix or Nit in a line, with what it would prevent and whether it holds the approval, the count of threads resolved, and a line for each thread left open. The loop runs until every thread is resolved or left open on the user's word. A manager standing in can stop after one re-review, leaving threads open: step 15 follows, its message and the approval naming each thread left open, and a push after the stop still comes back through Phase 4.
 
 ---
 
@@ -214,7 +214,7 @@ Once the user has decided, the harvest in `cpf_harvesting.md` runs.
 | An old problem got worse, and the review only mentioned it | Step 5 | It was taken as not caused by the change, which had altered what it does |
 | A case nobody tried was the one that failed | Step 4 | The read picked its own samples, instead of taking the cases from what defines them |
 | A bug showed only when two things happened at once | Step 3 | The read from the screen tried one thing at a time |
-| A small change got three reads, and the user stopped the review | Step 3 | Nobody asked for one read by naming its side |
+| A small change got three reads, and the user stopped the review | Step 3 | Nobody asked for one read with the pull request, by naming one of the three sides |
 | A standard went unchecked | Step 3 or 5 | Every read skipped it, and none was sent back to open it |
 | A run the change needed came up only at the approval | Step 5 or 12 | The review didn't ask for it, or a fix reached a test the earlier list didn't have |
 | A post came back "Line could not be resolved" | Step 6 | A comment's line was outside the diff's hunks |
