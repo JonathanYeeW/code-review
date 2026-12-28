@@ -6,7 +6,7 @@
 
 ## Summary
 
-This flow is Phase 2 of `cpf_code-review.md`, in detail, seen from the user's side. The reviewer reads the pull request three times, or once when asked, and writes one review, the user processes it and says to post it, and the author responds until the user approves. Read it before handing over a pull request. The steps are `../procedures/sop_review-a-pr.md`.
+This flow is Phase 2 of `cpf_code-review.md`, in detail, seen from the user's side. The reviewer reads the pull request three times, or once when asked, with one more read by another maker's model where an amendment names one, and writes one review, the user processes it and says to post it, and the author responds until the user approves. Read it before handing over a pull request. The steps are `../procedures/sop_review-a-pr.md`.
 
 ## Flow at a Glance
 
@@ -16,6 +16,7 @@ PHASE 1: READ (the reviewer, alone)
   1. The user hands over a pull request
   2. The reviewer loads what it knows, and writes a brief
   3. Three independent reads, or one
+       → an amendment names another maker's model: read D beside them, at a first review
   4. Every claim checked before it's written down
        → a check that can't run here: a Question, or named for the user
 
@@ -79,6 +80,8 @@ The reviewer works alone, and changes nothing that anyone else can see.
 
 Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. One read runs in place of three only when the user, or a manager standing in for them, asks for it with the pull request, by naming one of the three sides. It starts from that side, still covers the whole diff, and the body and the approval name the two sides no read started from. The review's ledger row names its side, which a restart after "Not now" and a later session take as the ask, unless the restart asks for three reads or names another side. An ask that doesn't name one of the three sides, or comes once the reads have started, isn't that: three run, and the reviewer says so. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does, including right after the merge, before anything it calls is built. When a pull request changes only documents of another kind, the three sides are the facts, each held to the code, the settings, the live thing or the other documents it describes, the person following the document, and how a change to it lands and who relies on it.
 
+**Read D.** Where an amendment names a model from another maker, a fourth read runs beside the three, or beside the one, at a first review only: a re-review keeps its one fresh read. It's given the same brief, description and instructions, covers the whole diff from no fixed side, and has its own copy of the code. The amendment says how it runs on this machine. Its findings are combined like the others, and it isn't sent back, since it keeps nothing between runs. With no such amendment it doesn't run, and with none, or if it fails, the body says read D didn't run, and why.
+
 **Step 4: Every claim checked before it's written down.** A wrong comment costs the user a read, and it can be applied by someone who trusts it.
 
 - A claim about what the product does, the description's included, is traced from where the person starts, not from the line it sits on, through to what decides it. A test is followed to its last step, and a library through the app that hosts it and each platform's own part. A claim that two things give the same result is tried where they could differ. A claim that something never or only happens, that nothing else does it, or that there's no way out is tried on every way in and every other control on the screen, in code the change doesn't touch too, and in the tools it runs with, read from those tools' own code and logs. The cases come from what defines them, never from samples the read picks: every kind a grammar, a schema or a list of routes names, every way off a screen while it saves, and today set to each day of the week for a test that picks a day or depends on today. A claim that the change refuses nothing it used to accept is tried by running the old code and the new over the same made-up inputs. How I checked says which kinds weren't tried, and so does the read's file for a claim that held.
@@ -92,7 +95,7 @@ Each read starts from a different side, the data, the screen or what the team ru
 
 This phase decides how long the review is. Reads find everything they can, and the orchestrator decides what's worth the author's time.
 
-**Step 5: Each finding is held to one test.** The orchestrator first sends each read that left a doc on the brief's list unopened, or opened it in part, back once to open it in full and read the diff against it. Then it reads the diff itself against any doc that no read opened in full, and names those docs at step 9. It lists every finding in the reads' files, and before the review is written marks each one kept, merged into another, named for the user, or dropped, with the rule that drops it. "Unlikely", "no worse than before" and "the change works around it" aren't rules. Then each finding's kind is set:
+**Step 5: Each finding is held to one test.** The orchestrator first sends each read but read D that left a doc on the brief's list unopened, or opened it in part, back once to open it in full and read the diff against it. Then it reads the diff itself against any doc that no read opened in full, and names those docs at step 9. It lists every finding in the reads' files, and before the review is written marks each one kept, merged into another, named for the user, or dropped, with the rule that drops it. "Unlikely", "no worse than before" and "the change works around it" aren't rules. Then each finding's kind is set:
 
 - A finding that contradicts a recorded decision is a Call that names the decision, never a Fix. When the decision was made with this case in view and its reason still holds, the finding is dropped instead. A note that something was found and left alone isn't a decision. Where the code is right and the recorded decision is worded too narrowly, the Call recommends rewording the decision.
 - A finding the code answers, but someone has to accept, such as a cost the change leaves behind, is a Call. Naming the cost meets the test. A Question is only something the reviewer couldn't find out.
@@ -214,6 +217,7 @@ Once the user has decided, the harvest in `cpf_harvesting.md` runs.
 | An old problem got worse, and the review only mentioned it | Step 5 | It was taken as not caused by the change, which had altered what it does |
 | A case nobody tried was the one that failed | Step 4 | The read picked its own samples, instead of taking the cases from what defines them |
 | A bug showed only when two things happened at once | Step 3 | The read from the screen tried one thing at a time |
+| A problem every read missed was one another maker's model would have caught | Step 3 | No amendment names a model from another maker, so read D didn't run |
 | A small change got three reads, and the user stopped the review | Step 3 | Nobody asked for one read with the pull request, by naming one of the three sides |
 | A standard went unchecked | Step 3 or 5 | Every read skipped it, and none was sent back to open it |
 | A run the change needed came up only at the approval | Step 5 or 12 | The review didn't ask for it, or a fix reached a test the earlier list didn't have |

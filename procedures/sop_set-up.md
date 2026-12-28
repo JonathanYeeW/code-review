@@ -49,10 +49,11 @@ Ask the user, in one message, each with its default:
 - **Posting:** is there a separate reviewer account? Default: the user's own GitHub sign-in.
 - **Approving:** should a reviewer account approve on the user's word? Default: the user approves.
 - **Independent reads:** can this LLM client run independent agents? Default: subagents.
+- **Another maker's read:** is there a model from another maker, and a command that runs it here, for read D? Default: none, and read D doesn't run.
 
 > ⏸️ **GATE → User.** Answer any that differ from the default, or say none do.
 
-Write each difference to `local/amendments/<name>.md`: `posting.md`, `approving.md` or `reads.md`, saying how this machine carries out that step, and list it in `local/amendments/README.md`. Making a reviewer account is the user's to do. Commit `local/`.
+Write each difference to `local/amendments/<name>.md`: `posting.md`, `approving.md`, `reads.md` or `other-model-read.md`, saying how this machine carries out that step, and list it in `local/amendments/README.md`. Making a reviewer account is the user's to do. Commit `local/`.
 
 ## Phase 4 — Hand Over
 

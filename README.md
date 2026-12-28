@@ -1,6 +1,6 @@
 # Code Review
 
-**Version:** 3.17.0. Upgrading an install from 2.x: [`migrations/sop_migrate-2-to-3.md`](migrations/sop_migrate-2-to-3.md).
+**Version:** 3.18.0. Upgrading an install from 2.x: [`migrations/sop_migrate-2-to-3.md`](migrations/sop_migrate-2-to-3.md).
 
 ## What Is Code Review?
 
@@ -14,7 +14,7 @@ It's built for work, where the author is a colleague, reviews run over days, and
 
 **Set up,** once per install. The user says which products it reviews, where their repositories and docs are, and how this machine differs. It can start from another install's coding standards and systems, so a new machine reviews the same way on day one.
 
-**Review.** The reviewer reads what it knows, then starts three independent reads of the pull request, or one when asked, and an orchestrator weighs them into one review. When it's ready, it asks "Process it?", then walks the user through it: what the pull request does in product language, which the user confirms they understand, then each Call, which the user confirms is real. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's. On "Calls are right, post it", it posts. Every stop says who has the ball. Each re-review checks the author's push like a new diff, then walks the user through what changed. The user gives the final approval.
+**Review.** The reviewer reads what it knows, then starts three independent reads of the pull request, or one when asked, and a fourth by another maker's model where an amendment names one, and an orchestrator weighs them into one review. When it's ready, it asks "Process it?", then walks the user through it: what the pull request does in product language, which the user confirms they understand, then each Call, which the user confirms is real. Every Call is left to the author, with the reviewer's recommendation labeled as the reviewer's. On "Calls are right, post it", it posts. Every stop says who has the ball. Each re-review checks the author's push like a new diff, then walks the user through what changed. The user gives the final approval.
 
 **Harvest,** without the user. The reviewer learns from what the user corrected, promotes a correction that keeps coming back into a rule, and notes which product docs haven't been checked against the change. It tells the user what changed in a short note and asks nothing.
 
@@ -40,7 +40,7 @@ code-review/
 ├── procedures/
 │   ├── README.md                    ← index of this directory
 │   ├── sop_set-up.md                ← point it at the user's work
-│   ├── sop_review-a-pr.md           ← three reads or one, one review, the user's walk and approval
+│   ├── sop_review-a-pr.md           ← three reads or one, read D (another maker's model, where an amendment names one), one review, the user's walk and approval
 │   ├── sop_harvest.md               ← what this review taught it
 │   └── sop_update-the-wiki.md       ← a product's docs, brought up to date
 ├── migrations/
@@ -106,7 +106,7 @@ How they read is in `writing-styles/review-comments/`, and the examples are the 
 
 ## Amendments
 
-An amendment is a file in `local/amendments/` that says how this machine carries out a step, such as posting through a reviewer account on one machine and having none on another, or running on a different LLM client. With no amendment, the package's plain default applies: a review is posted from the user's own GitHub sign-in.
+An amendment is a file in `local/amendments/` that says how this machine carries out a step, such as posting through a reviewer account on one machine and having none on another, running on a different LLM client, or running a read on another maker's model. With no amendment, the package's plain default applies: a review is posted from the user's own GitHub sign-in.
 
 An amendment can change how a step is carried out, never what the step is. It never edits the package, so updating the package never overwrites it.
 
