@@ -52,7 +52,7 @@ Ask the user, in one message, each with its default:
 
 > ⏸️ **GATE → User.** Answer any that differ from the default, or say none do.
 
-Write each difference to `local/amendments/<name>.md`: `posting.md`, `approving.md` or `reads.md`, saying how this machine carries out that step, and list it in `local/amendments/README.md`. Making a reviewer account is the user's to do. Commit `local/`.
+Write each difference to `local/amendments/<name>.md`: `posting.md`, `approving.md`, `reads.md` or `other-model-read.md` (a model from another maker for read D, and its command, if the user has one), saying how this machine carries out that step, and list it in `local/amendments/README.md`. Making a reviewer account is the user's to do. Commit `local/`.
 
 ## Phase 4 — Hand Over
 

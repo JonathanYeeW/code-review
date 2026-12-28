@@ -68,7 +68,7 @@ This runs once per install, and an install usually matches a company or a set of
 
 ## Phase 3: How This Machine Differs
 
-**Step 7: Posting, approving and reads, each with a default.** Each difference is an amendment, which changes how a step is carried out and never what the step is.
+**Step 7: Posting, approving, reads and another maker's read, each with a default.** Each difference is an amendment, which changes how a step is carried out and never what the step is.
 
 - **Posting:** a separate reviewer account, or by default the user's own GitHub sign-in.
 - **Approving:** a reviewer account approves on the user's word, or by default the user approves.
