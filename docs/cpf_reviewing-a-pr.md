@@ -1,12 +1,12 @@
 # Core Product Flow — A Pull Request Handed Over to a Final Approval
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-25
+**Updated:** 2026-12-27
 **Context:** Starts when the user hands the reviewer a pull request. Ends when the user gives the go or the no-go, and the pull request moves on to its harvest.
 
 ## Summary
 
-This flow is Phase 2 of `cpf_code-review.md`, in detail, seen from the user's side. The reviewer reads the pull request three times and writes one review, the user processes it and says to post it, and the author responds until the user approves. Read it before handing over a pull request. The steps are `../procedures/sop_review-a-pr.md`.
+This flow is Phase 2 of `cpf_code-review.md`, in detail, seen from the user's side. The reviewer reads the pull request three times, or once when asked, and writes one review, the user processes it and says to post it, and the author responds until the user approves. Read it before handing over a pull request. The steps are `../procedures/sop_review-a-pr.md`.
 
 ## Flow at a Glance
 
@@ -15,7 +15,7 @@ PHASE 1: READ (the reviewer, alone)
 
   1. The user hands over a pull request
   2. The reviewer loads what it knows, and writes a brief
-  3. Three independent reads
+  3. Three independent reads, or one
   4. Every claim checked before it's written down
        → a check that can't run here: a Question, or named for the user
 
@@ -49,7 +49,7 @@ PHASE 4: RE-REVIEW (the author, then the reviewer, then the user)
         → the code meets its comment: resolved
         → it doesn't, or only an answer came: a reply, and it stays open
   14. The user processes the re-review and says to post it
-       → loops 11–14 until the reviewer thinks it's good to go
+       → loops 11–14 until the reviewer thinks it's good to go, or a manager stops it after one
 
         ~~~~~~~~ handoff to the user ~~~~~~~~
 
@@ -75,9 +75,9 @@ The reviewer works alone, and changes nothing that anyone else can see.
 - **What's known:** the product's docs, the coding standards and the system knowledge for the areas the pull request touches, and any References row that covers this repository. The reviewer reads the short-term standards in full, and the brief carries the ones that bear on this change.
 - **The brief** names the ticket and where its decisions are written, every other record a comment may quote, such as another ticket's plan, added when a comment comes to quote it, which the comment then names as its source, each document opened and each skipped, with why, and any check left out because it can't read the change. A folder is skipped only once a search finds nothing in it about the change's subject. For every changed file it names a read that opens it in full, and the same for what the change rests on outside the diff: the ticket's plan, the output of a run the pull request records, and anything that draws or copies what changed, such as a design lab. What's outside the repository, the description aside, is named by its live path, never copied, and read again at each round and before each post. The reviewer writes two files beside it before the reads start: the pull request's description, written at the head and again at each re-review, and the reads' instructions, which each read's prompt names instead of pasting them. It also gives the reads a folder with no spaces in its path for anything they run, and never sends them into the user's checkout, even to read. It names the only files in the review's folder a read may open, by full path, each opened to see that it isn't empty, at every re-review too. Every read starts from it, the user sees it at step 9, and each re-review adds the decisions made since.
 
-**Step 3: Three independent reads.** Each read has its own copy of the code, from a fresh clone when there's no checkout to use, and sees nothing of the others' work, because separate reads find different things. The reviewer runs the whole suite once while they work, from a script it writes, with each command written out and any package the brief keeps out of the checks left out of each by name, runs every check even after one fails, reads the first failure before the rest, and notes the runtime's version, and the reads don't see its results. Each read runs whatever its own trials need and reads the diff in the order the code runs, checking that every claim in the description holds, its Terms included. A read opens every doc the brief names, in full, and lists any it didn't.
+**Step 3: Three independent reads, or one.** Each read has its own copy of the code, from a fresh clone when there's no checkout to use, and sees nothing of the others' work, because separate reads find different things. The reviewer runs the whole suite once while they work, from a script it writes, with each command written out and any package the brief keeps out of the checks left out of each by name, runs every check even after one fails, reads the first failure before the rest, and notes the runtime's version, and the reads don't see its results. Each read runs whatever its own trials need and reads the diff in the order the code runs, checking that every claim in the description holds, its Terms included. A read opens every doc the brief names, in full, and lists any it didn't.
 
-Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does, including right after the merge, before anything it calls is built. When a pull request changes only documents of another kind, the three sides are the facts, each held to the code, the settings, the live thing or the other documents it describes, the person following the document, and how a change to it lands and who relies on it.
+Each read starts from a different side, the data, the screen or what the team runs, and still covers the whole diff. One read runs in place of three only when the user, or a manager standing in for them, asks for it with the pull request, by naming one of the three sides. It starts from that side, still covers the whole diff, and the body and the approval name the two sides no read started from. The review's ledger row names its side, which a restart after "Not now" and a later session take as the ask, unless the restart asks for three reads or names another side. An ask that doesn't name one of the three sides, or comes once the reads have started, isn't that: three run, and the reviewer says so. The read from the screen tries several things at once and in every order. The one from what the team runs takes out each new guard, to see whether a test notices. With no screen, or in a repository of procedures, the reads run the change the way its caller does, including right after the merge, before anything it calls is built. When a pull request changes only documents of another kind, the three sides are the facts, each held to the code, the settings, the live thing or the other documents it describes, the person following the document, and how a change to it lands and who relies on it.
 
 **Step 4: Every claim checked before it's written down.** A wrong comment costs the user a read, and it can be applied by someone who trusts it.
 
@@ -130,7 +130,7 @@ The fresh read tries again a suggestion with any of these missing. Code the fres
 
 The user's name goes on the review, so they understand it before it's posted. They aren't asked to decide anything in it.
 
-**Where a manager stands in for the user,** running the ticket with the reviewer as its agent, that reviewer runs every phase, keeps the ledger and makes the writes. Every gate but the go is the manager's: it may take the walk in one message, skip a gate, or answer one in advance, and the reviewer's report says which. It's shown every comment and reply in full, in one place, since it rules on each: in the message if its brief asks for that, and otherwise in a file it can open, rendered from `review.json`, with a line per comment in the message in place of Phase 4 step 2's titles. When it says to post nothing new, every post waits, a correction to the review's own suggestion included. A Question the manager settles itself is resolved, with a reply that says it was the manager's ruling. The go is still the user's own, and the manager sends the approval on it. The harvest runs when the manager says the pull request has merged, and a change to a long-term standard waits for its word, which the harvest's note asks for.
+**Where a manager stands in for the user,** running the ticket with the reviewer as its agent, that reviewer runs every phase, keeps the ledger and makes the writes. Every gate but the go is the manager's: it may take the walk in one message, skip a gate, stop re-reviewing after one with threads left open, or answer one in advance, and the reviewer's report says which. It's shown every comment and reply in full, in one place, since it rules on each: in the message if its brief asks for that, and otherwise in a file it can open, rendered from `review.json`, with a line per comment in the message in place of Phase 4 step 2's titles. When it says to post nothing new, every post waits, a correction to the review's own suggestion included. A Question the manager settles itself is resolved, with a reply that says it was the manager's ruling. The go is still the user's own, and the manager sends the approval on it. The harvest runs when the manager says the pull request has merged, and a change to a long-term standard waits for its word, which the harvest's note asks for.
 
 **Step 7: "The review is ready. Process it?"** The review waits for the user, who may be away when it's done.
 
@@ -172,13 +172,13 @@ The user can defer a check only they can run ("I'll run the end-to-end tests lat
 
 **From the second re-review on,** a new finding opens a thread only if someone would lose work or data, be stopped, be told something false, or be exposed to a security problem, after no more than one failure. Work the push adds that no round has reviewed, such as a second procedure, is held to the first review's test instead: its Fixes, Calls and Questions open threads, and its Nits go in the gate's message. Anything else new is named in the gate's message. If it's a defect, the approval names it too, as one that doesn't hold the approval. A defect in the review's own suggestion still goes on its thread, which resolves if it's below this bar. The user can have any of the rest posted.
 
-**Step 14: The user reads the re-review and says to post it.** One message, ready when the user comes back: the whiteboard paragraph, what the pull request does now where it changed, how each Call landed and whether the code does what the author decided, any new Calls, anything waiting on the user's word, each new Fix or Nit in a line, with what it would prevent and whether it holds the approval, the count of threads resolved, and a line for each thread left open. The loop runs until every thread is resolved or left open on the user's word.
+**Step 14: The user reads the re-review and says to post it.** One message, ready when the user comes back: the whiteboard paragraph, what the pull request does now where it changed, how each Call landed and whether the code does what the author decided, any new Calls, anything waiting on the user's word, each new Fix or Nit in a line, with what it would prevent and whether it holds the approval, the count of threads resolved, and a line for each thread left open. The loop runs until every thread is resolved or left open on the user's word. A manager standing in can stop after one re-review, leaving threads open: step 15 follows, its ready message and the approval naming each thread left open, and a push after the stop still comes back through this phase.
 
 ---
 
 ## Phase 5: Approve
 
-**Step 15: The user gives the go or the no-go.** The reviewer asks once it thinks the pull request is good to go, with the whiteboard paragraph, the commit it checked, what an approval would leave out, each new promise in the docs or the description that was only traced in the code and never run, with how to run it, any Question still open, and any Call left for the user to rule on. The user reads the code and decides, or sends what still needs changing back through Phase 4.
+**Step 15: The user gives the go or the no-go.** The reviewer asks once it thinks the pull request is good to go, with the whiteboard paragraph, the commit it checked, what an approval would leave out, each new promise in the docs or the description that was only traced in the code and never run, with how to run it, any Question still open, any thread a manager's stop left open, and any Call left for the user to rule on. The user reads the code and decides, or sends what still needs changing back through Phase 4.
 
 - On a public repository, everything the merge publishes is searched for private names before the user is asked, and again after any later push. A name it finds goes to the user first, who decides what to do about it.
 - The whole description is read against the commit, what's live now and, for each line about a run, that run's record before the user is asked, and again if main is merged in later. One that's no longer true goes back to the author first, with no new thread.
@@ -214,6 +214,7 @@ Once the user has decided, the harvest in `cpf_harvesting.md` runs.
 | An old problem got worse, and the review only mentioned it | Step 5 | It was taken as not caused by the change, which had altered what it does |
 | A case nobody tried was the one that failed | Step 4 | The read picked its own samples, instead of taking the cases from what defines them |
 | A bug showed only when two things happened at once | Step 3 | The read from the screen tried one thing at a time |
+| A small change got three reads, and the user stopped the review | Step 3 | Nobody asked for one read with the pull request, by naming one of the three sides |
 | A standard went unchecked | Step 3 or 5 | Every read skipped it, and none was sent back to open it |
 | A run the change needed came up only at the approval | Step 5 or 12 | The review didn't ask for it, or a fix reached a test the earlier list didn't have |
 | A post came back "Line could not be resolved" | Step 6 | A comment's line was outside the diff's hunks |
