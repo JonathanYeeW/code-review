@@ -30,7 +30,7 @@ PHASE 2: FIND WHAT EXISTS (the reviewer, then the user)
 
 PHASE 3: HOW THIS MACHINE DIFFERS (the user)
 
-  7. Posting, approving and reads, each with a default
+  7. Posting, approving, reads and another maker's read, each with a default
 
         ~~~~~~~~ handoff to the user ~~~~~~~~
 
@@ -73,6 +73,7 @@ This runs once per install, and an install usually matches a company or a set of
 - **Posting:** a separate reviewer account, or by default the user's own GitHub sign-in.
 - **Approving:** a reviewer account approves on the user's word, or by default the user approves.
 - **Independent reads:** how this LLM client runs them, or by default subagents.
+- **Another maker's read:** a model from another maker and its command, for read D, or by default none.
 
 Making a reviewer account is the user's to do.
 
