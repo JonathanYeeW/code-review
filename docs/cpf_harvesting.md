@@ -1,7 +1,7 @@
 # Core Product Flow — A Decided Pull Request to a Short Note
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-25
+**Updated:** 2027-01-01
 **Context:** Starts when the user gives the go or the no-go on a pull request. Ends when the user has a short note saying what changed, with nothing to answer.
 
 ## Summary
@@ -39,7 +39,7 @@ PHASE 3: TELL (the reviewer)
 
 The reviewer works out what changed in what it knows, without asking. The one exception is a harvest in a later session on the user's own sign-in, where the reviewer's earlier replies carry the user's name: it shows them and asks which are the user's. It starts at once and doesn't wait for the merge, unless a manager stands in for the user. Then it runs when the manager says the pull request has merged, and a change to a long-term standard waits for its word, which the note asks for. A no marks the entry no. A promotion never waits on the ledger for the user.
 
-**Step 1: Everything the user said is gathered.** From the pull request's threads, the author's comments, the ticket and the session, in the user's words. The reviewer's own posts are left out, since on the user's sign-in they carry the user's name.
+**Step 1: Everything the user said is gathered.** Two harvests in one `local/` run one at a time: one that finds changes in `local/` it didn't make waits until they're committed, and a commit there is never undone with a reset. From the pull request's threads, the author's comments, the ticket and the session, in the user's words. The reviewer's own posts are left out, since on the user's sign-in they carry the user's name.
 
 **Step 2: The corrections are found.** A correction is anything the user changed, closed or overruled, including a Call they said was wrong, a dropped finding they brought back, and anything they had to ask that the review should have told them. A comment whose claim proved false, or that fell short, is noted too.
 
@@ -92,3 +92,4 @@ System question: when the kiosk shows the full-screen error
 | The plugin changed after a harvest | Step 6 | A lesson went into the plugin instead of Plugin suggestions |
 | Promotions waited on the ledger for the user | Step 4 | A manager stood in, and the note didn't ask for its word |
 | A standard known to be out of date stayed that way | Step 4 | The lesson went under Plugin suggestions, where nobody asks the user about it |
+| A harvest's change vanished from `local/`'s history | Step 1 | Two harvests ran at once, and one's commit or reset took the other's |
