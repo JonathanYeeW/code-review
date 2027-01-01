@@ -1,7 +1,7 @@
 # SOP — Harvest a Review
 
 **Created:** 2026-11-06
-**Updated:** 2026-12-25
+**Updated:** 2027-01-01
 **Purpose:** Turn one review into what the next review starts from: updated coding standards, and a row for product docs still to be checked, committed, and a short note to the user with no questions. What the user sees is `docs/cpf_harvesting.md`.
 
 ---
@@ -18,7 +18,7 @@ Begin Phase 1.
 
 ## Phase 1 — Learn
 
-No input needed at this step. Read `local/amendments/README.md` first, and use the approved commit, or the merge commit if the author merged first, in worktree `-a` from the review, or a new worktree if there isn't one.
+No input needed at this step. Two harvests in one `local/` run one at a time: one that finds changes in `local/` it didn't make waits until they're committed, and a commit there is never undone with a reset. Read `local/amendments/README.md` first, and use the approved commit, or the merge commit if the author merged first, in worktree `-a` from the review, or a new worktree if there isn't one.
 
 1. **Gather what was said.** Every reply on the pull request's threads and the author's own comments, with `gh api repos/<owner>/<repo>/pulls/<number>/comments` and `gh pr view <number> --comments`, any commit the user pushed, the ticket's notes, and what the user typed in the session, word for word. On the user's own sign-in, the reviewer's posts carry the user's name, so leave out the review itself and the replies this session posted. When an earlier session posted some of them, show the user the replies under their name and ask which are theirs; that's the one question a harvest may ask.
 2. **Find the corrections.** A correction is anything the user changed, closed or overruled, including a Call they said was wrong, a pull request closed without a word, a dropped finding they brought back, and anything they had to ask that the review should have told them. Note any comment whose claim proved false, and any that fell short.
